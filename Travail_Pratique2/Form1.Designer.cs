@@ -191,6 +191,7 @@
             btnRoles.TabIndex = 2;
             btnRoles.Text = "Rôles";
             btnRoles.UseVisualStyleBackColor = false;
+            btnRoles.Click += btnRoles_Click;
             // 
             // btnProjets
             // 

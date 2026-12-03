@@ -73,5 +73,21 @@ namespace Travail_Pratique2
             }
 
         }
+
+        private void btnRoles_Click(object sender, EventArgs e)
+        {
+            using (var context = new PostgreSQLDbContext())
+            // Crée un contexte Entity Framework Core pour accéder à la base de données.
+            {
+
+                var roles = context.Roles.ToList();
+
+                dgvDonnee.DataSource = null;
+
+                dgvDonnee.DataSource = roles;
+
+            }
+
+        }
     }
 }
