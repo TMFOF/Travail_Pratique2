@@ -28,12 +28,354 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
+            groupBox1 = new GroupBox();
+            groupBox2 = new GroupBox();
+            btnChangerEcran = new Button();
+            btnSuivants = new Button();
+            btnBlocPrecedent = new Button();
+            btnBlocSuivant = new Button();
+            btnSuivant = new Button();
+            btnPrecedent = new Button();
+            btnPrecedents = new Button();
+            dgvDonnee = new DataGridView();
+            groupBox3 = new GroupBox();
+            btnTestConnexion = new Button();
+            btnEnregister = new Button();
+            btnSupprimer = new Button();
+            btnModifier = new Button();
+            btnAjouter = new Button();
+            tbSalaire = new TextBox();
+            tbDateFin = new TextBox();
+            tbDateEmbauche = new TextBox();
+            tbNom = new TextBox();
+            tbPrenom = new TextBox();
+            label5 = new Label();
+            label4 = new Label();
+            label3 = new Label();
+            label2 = new Label();
+            label1 = new Label();
+            cbRelation = new ComboBox();
+            cbTable = new ComboBox();
+            groupBox1.SuspendLayout();
+            groupBox2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvDonnee).BeginInit();
+            groupBox3.SuspendLayout();
+            SuspendLayout();
+            // 
+            // groupBox1
+            // 
+            groupBox1.Controls.Add(cbRelation);
+            groupBox1.Controls.Add(cbTable);
+            groupBox1.Location = new Point(12, 12);
+            groupBox1.Name = "groupBox1";
+            groupBox1.Size = new Size(216, 445);
+            groupBox1.TabIndex = 0;
+            groupBox1.TabStop = false;
+            groupBox1.Text = "Menu";
+            // 
+            // groupBox2
+            // 
+            groupBox2.Controls.Add(btnChangerEcran);
+            groupBox2.Controls.Add(btnSuivants);
+            groupBox2.Controls.Add(btnBlocPrecedent);
+            groupBox2.Controls.Add(btnBlocSuivant);
+            groupBox2.Controls.Add(btnSuivant);
+            groupBox2.Controls.Add(btnPrecedent);
+            groupBox2.Controls.Add(btnPrecedents);
+            groupBox2.Controls.Add(dgvDonnee);
+            groupBox2.Location = new Point(248, 12);
+            groupBox2.Name = "groupBox2";
+            groupBox2.Size = new Size(868, 445);
+            groupBox2.TabIndex = 1;
+            groupBox2.TabStop = false;
+            groupBox2.Text = "Affichage  des tables";
+            // 
+            // btnChangerEcran
+            // 
+            btnChangerEcran.Location = new Point(322, 410);
+            btnChangerEcran.Name = "btnChangerEcran";
+            btnChangerEcran.Size = new Size(136, 23);
+            btnChangerEcran.TabIndex = 14;
+            btnChangerEcran.Text = "Changer d'écran";
+            btnChangerEcran.UseVisualStyleBackColor = true;
+            // 
+            // btnSuivants
+            // 
+            btnSuivants.Location = new Point(754, 410);
+            btnSuivants.Name = "btnSuivants";
+            btnSuivants.Size = new Size(33, 23);
+            btnSuivants.TabIndex = 6;
+            btnSuivants.Text = ">>";
+            btnSuivants.UseVisualStyleBackColor = true;
+            // 
+            // btnBlocPrecedent
+            // 
+            btnBlocPrecedent.Location = new Point(793, 410);
+            btnBlocPrecedent.Name = "btnBlocPrecedent";
+            btnBlocPrecedent.Size = new Size(34, 23);
+            btnBlocPrecedent.TabIndex = 5;
+            btnBlocPrecedent.Text = "|<";
+            btnBlocPrecedent.UseVisualStyleBackColor = true;
+            // 
+            // btnBlocSuivant
+            // 
+            btnBlocSuivant.Location = new Point(833, 410);
+            btnBlocSuivant.Name = "btnBlocSuivant";
+            btnBlocSuivant.Size = new Size(29, 23);
+            btnBlocSuivant.TabIndex = 4;
+            btnBlocSuivant.Text = ">|";
+            btnBlocSuivant.UseVisualStyleBackColor = true;
+            // 
+            // btnSuivant
+            // 
+            btnSuivant.Location = new Point(683, 410);
+            btnSuivant.Name = "btnSuivant";
+            btnSuivant.Size = new Size(28, 23);
+            btnSuivant.TabIndex = 3;
+            btnSuivant.Text = ">";
+            btnSuivant.UseVisualStyleBackColor = true;
+            // 
+            // btnPrecedent
+            // 
+            btnPrecedent.Location = new Point(651, 410);
+            btnPrecedent.Name = "btnPrecedent";
+            btnPrecedent.Size = new Size(26, 23);
+            btnPrecedent.TabIndex = 2;
+            btnPrecedent.Text = "<";
+            btnPrecedent.UseVisualStyleBackColor = true;
+            // 
+            // btnPrecedents
+            // 
+            btnPrecedents.Location = new Point(717, 410);
+            btnPrecedents.Name = "btnPrecedents";
+            btnPrecedents.Size = new Size(31, 23);
+            btnPrecedents.TabIndex = 1;
+            btnPrecedents.Text = "<<";
+            btnPrecedents.UseVisualStyleBackColor = true;
+            // 
+            // dgvDonnee
+            // 
+            dgvDonnee.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvDonnee.Location = new Point(6, 22);
+            dgvDonnee.Name = "dgvDonnee";
+            dgvDonnee.Size = new Size(856, 370);
+            dgvDonnee.TabIndex = 0;
+            // 
+            // groupBox3
+            // 
+            groupBox3.Controls.Add(btnTestConnexion);
+            groupBox3.Controls.Add(btnEnregister);
+            groupBox3.Controls.Add(btnSupprimer);
+            groupBox3.Controls.Add(btnModifier);
+            groupBox3.Controls.Add(btnAjouter);
+            groupBox3.Controls.Add(tbSalaire);
+            groupBox3.Controls.Add(tbDateFin);
+            groupBox3.Controls.Add(tbDateEmbauche);
+            groupBox3.Controls.Add(tbNom);
+            groupBox3.Controls.Add(tbPrenom);
+            groupBox3.Controls.Add(label5);
+            groupBox3.Controls.Add(label4);
+            groupBox3.Controls.Add(label3);
+            groupBox3.Controls.Add(label2);
+            groupBox3.Controls.Add(label1);
+            groupBox3.Location = new Point(7, 460);
+            groupBox3.Name = "groupBox3";
+            groupBox3.Size = new Size(1109, 253);
+            groupBox3.TabIndex = 2;
+            groupBox3.TabStop = false;
+            groupBox3.Text = "Enregistrement";
+            // 
+            // btnTestConnexion
+            // 
+            btnTestConnexion.Location = new Point(11, 218);
+            btnTestConnexion.Name = "btnTestConnexion";
+            btnTestConnexion.Size = new Size(141, 25);
+            btnTestConnexion.TabIndex = 14;
+            btnTestConnexion.Text = "Test de connexion";
+            btnTestConnexion.UseVisualStyleBackColor = true;
+            btnTestConnexion.Click += button12_Click;
+            // 
+            // btnEnregister
+            // 
+            btnEnregister.Location = new Point(1012, 218);
+            btnEnregister.Name = "btnEnregister";
+            btnEnregister.Size = new Size(91, 23);
+            btnEnregister.TabIndex = 13;
+            btnEnregister.Text = "Enregistrer";
+            btnEnregister.UseVisualStyleBackColor = true;
+            // 
+            // btnSupprimer
+            // 
+            btnSupprimer.Location = new Point(697, 220);
+            btnSupprimer.Name = "btnSupprimer";
+            btnSupprimer.Size = new Size(83, 23);
+            btnSupprimer.TabIndex = 12;
+            btnSupprimer.Text = "Supprimer";
+            btnSupprimer.UseVisualStyleBackColor = true;
+            // 
+            // btnModifier
+            // 
+            btnModifier.Location = new Point(600, 220);
+            btnModifier.Name = "btnModifier";
+            btnModifier.Size = new Size(91, 23);
+            btnModifier.TabIndex = 11;
+            btnModifier.Text = "Modifier";
+            btnModifier.UseVisualStyleBackColor = true;
+            // 
+            // btnAjouter
+            // 
+            btnAjouter.Location = new Point(502, 218);
+            btnAjouter.Name = "btnAjouter";
+            btnAjouter.Size = new Size(92, 23);
+            btnAjouter.TabIndex = 10;
+            btnAjouter.Text = "Ajouter";
+            btnAjouter.UseVisualStyleBackColor = true;
+            // 
+            // tbSalaire
+            // 
+            tbSalaire.Location = new Point(563, 172);
+            tbSalaire.Name = "tbSalaire";
+            tbSalaire.Size = new Size(166, 23);
+            tbSalaire.TabIndex = 9;
+            // 
+            // tbDateFin
+            // 
+            tbDateFin.Location = new Point(564, 133);
+            tbDateFin.Name = "tbDateFin";
+            tbDateFin.Size = new Size(165, 23);
+            tbDateFin.TabIndex = 8;
+            // 
+            // tbDateEmbauche
+            // 
+            tbDateEmbauche.Location = new Point(600, 99);
+            tbDateEmbauche.Name = "tbDateEmbauche";
+            tbDateEmbauche.Size = new Size(129, 23);
+            tbDateEmbauche.TabIndex = 7;
+            // 
+            // tbNom
+            // 
+            tbNom.Location = new Point(548, 69);
+            tbNom.Name = "tbNom";
+            tbNom.Size = new Size(181, 23);
+            tbNom.TabIndex = 6;
+            // 
+            // tbPrenom
+            // 
+            tbPrenom.Location = new Point(563, 32);
+            tbPrenom.Name = "tbPrenom";
+            tbPrenom.Size = new Size(166, 23);
+            tbPrenom.TabIndex = 5;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(507, 175);
+            label5.Name = "label5";
+            label5.Size = new Size(50, 15);
+            label5.TabIndex = 4;
+            label5.Text = "Salaire : ";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(502, 136);
+            label4.Name = "label4";
+            label4.Size = new Size(56, 15);
+            label4.TabIndex = 3;
+            label4.Text = "Date_fin :";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(493, 103);
+            label3.Name = "label3";
+            label3.Size = new Size(101, 15);
+            label3.TabIndex = 2;
+            label3.Text = "Date_embauche : ";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(502, 72);
+            label2.Name = "label2";
+            label2.Size = new Size(40, 15);
+            label2.TabIndex = 1;
+            label2.Text = "Nom :";
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(502, 35);
+            label1.Name = "label1";
+            label1.Size = new Size(55, 15);
+            label1.TabIndex = 0;
+            label1.Text = "Prenom :";
+            // 
+            // cbRelation
+            // 
+            cbRelation.FormattingEnabled = true;
+            cbRelation.Location = new Point(6, 279);
+            cbRelation.Name = "cbRelation";
+            cbRelation.Size = new Size(204, 23);
+            cbRelation.TabIndex = 1;
+            cbRelation.Text = "Relation entre les tables";
+            // 
+            // cbTable
+            // 
+            cbTable.FormattingEnabled = true;
+            cbTable.Location = new Point(6, 54);
+            cbTable.Name = "cbTable";
+            cbTable.Size = new Size(204, 23);
+            cbTable.TabIndex = 0;
+            cbTable.Text = "Tables ";
+            // 
+            // Form1
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(1148, 725);
+            Controls.Add(groupBox3);
+            Controls.Add(groupBox2);
+            Controls.Add(groupBox1);
+            Name = "Form1";
             Text = "Form1";
+            groupBox1.ResumeLayout(false);
+            groupBox2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgvDonnee).EndInit();
+            groupBox3.ResumeLayout(false);
+            groupBox3.PerformLayout();
+            ResumeLayout(false);
         }
 
         #endregion
+
+        private GroupBox groupBox1;
+        private GroupBox groupBox2;
+        private DataGridView dgvDonnee;
+        private Button btnSuivants;
+        private Button btnBlocPrecedent;
+        private Button btnBlocSuivant;
+        private Button btnSuivant;
+        private Button btnPrecedent;
+        private Button btnPrecedents;
+        private GroupBox groupBox3;
+        private Label label5;
+        private Label label4;
+        private Label label3;
+        private Label label2;
+        private Label label1;
+        private TextBox tbSalaire;
+        private TextBox tbDateFin;
+        private TextBox tbDateEmbauche;
+        private TextBox tbNom;
+        private TextBox tbPrenom;
+        private Button btnAjouter;
+        private Button btnChangerEcran;
+        private Button btnEnregister;
+        private Button btnSupprimer;
+        private Button btnModifier;
+        private Button btnTestConnexion;
+        private ComboBox cbRelation;
+        private ComboBox cbTable;
     }
 }
