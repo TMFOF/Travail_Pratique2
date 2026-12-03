@@ -181,6 +181,7 @@
             btnEmployesProjets.TabIndex = 3;
             btnEmployesProjets.Text = "Employés -> Projets";
             btnEmployesProjets.UseVisualStyleBackColor = false;
+            btnEmployesProjets.Click += btnEmployesProjets_Click;
             // 
             // btnRoles
             // 
