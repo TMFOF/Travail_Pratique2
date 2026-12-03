@@ -22,11 +22,11 @@ namespace Travail_Pratique2
         [Column("date_embauche")]
         public DateTime date_embauche { get; set; }
 
-        [Column("date_fin")]
+        [Column("date_fin_emploi")]
         public DateTime? date_fin { get; set; }
 
         [Column("id_departement")]
-        public int id_departement { get; set; }
+        public int? id_departement { get; set; }
 
         [ForeignKey("id_departement")]
         public virtual Departements? departement { get; set; }
