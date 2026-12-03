@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             groupBox1 = new GroupBox();
+            btnChangerEcran = new Button();
             groupBox5 = new GroupBox();
             button8 = new Button();
             button7 = new Button();
@@ -40,7 +41,6 @@
             btnRoles = new Button();
             btnProjets = new Button();
             groupBox2 = new GroupBox();
-            btnChangerEcran = new Button();
             btnSuivants = new Button();
             btnBlocPrecedent = new Button();
             btnBlocSuivant = new Button();
@@ -83,6 +83,16 @@
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Menu";
+            // 
+            // btnChangerEcran
+            // 
+            btnChangerEcran.BackColor = SystemColors.ScrollBar;
+            btnChangerEcran.Location = new Point(6, 385);
+            btnChangerEcran.Name = "btnChangerEcran";
+            btnChangerEcran.Size = new Size(204, 54);
+            btnChangerEcran.TabIndex = 14;
+            btnChangerEcran.Text = "Changer d'écran";
+            btnChangerEcran.UseVisualStyleBackColor = false;
             // 
             // groupBox5
             // 
@@ -160,6 +170,7 @@
             btnDepartements.TabIndex = 4;
             btnDepartements.Text = "Departements";
             btnDepartements.UseVisualStyleBackColor = false;
+            btnDepartements.Click += btnDepartements_Click;
             // 
             // btnEmployesProjets
             // 
@@ -206,16 +217,6 @@
             groupBox2.TabIndex = 1;
             groupBox2.TabStop = false;
             groupBox2.Text = "Affichage  des tables";
-            // 
-            // btnChangerEcran
-            // 
-            btnChangerEcran.BackColor = SystemColors.ScrollBar;
-            btnChangerEcran.Location = new Point(6, 385);
-            btnChangerEcran.Name = "btnChangerEcran";
-            btnChangerEcran.Size = new Size(204, 54);
-            btnChangerEcran.TabIndex = 14;
-            btnChangerEcran.Text = "Changer d'écran";
-            btnChangerEcran.UseVisualStyleBackColor = false;
             // 
             // btnSuivants
             // 
