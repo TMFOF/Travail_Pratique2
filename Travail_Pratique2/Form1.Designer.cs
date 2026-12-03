@@ -201,6 +201,7 @@
             btnProjets.TabIndex = 1;
             btnProjets.Text = "Projets";
             btnProjets.UseVisualStyleBackColor = false;
+            btnProjets.Click += btnProjets_Click;
             // 
             // groupBox2
             // 

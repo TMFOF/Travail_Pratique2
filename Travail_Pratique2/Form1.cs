@@ -56,5 +56,22 @@ namespace Travail_Pratique2
             }
 
         }
+
+        private void btnProjets_Click(object sender, EventArgs e)
+        {
+
+            using (var context = new PostgreSQLDbContext())
+            // Crée un contexte Entity Framework Core pour accéder à la base de données.
+            {
+
+                var projets = context.Projets.ToList();
+
+                dgvDonnee.DataSource = null;
+
+                dgvDonnee.DataSource = projets;
+
+            }
+
+        }
     }
 }
