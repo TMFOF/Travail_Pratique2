@@ -29,8 +29,18 @@
         private void InitializeComponent()
         {
             groupBox1 = new GroupBox();
-            groupBox2 = new GroupBox();
             btnChangerEcran = new Button();
+            groupBox5 = new GroupBox();
+            button8 = new Button();
+            button7 = new Button();
+            button6 = new Button();
+            groupBox4 = new GroupBox();
+            btnEmployes = new Button();
+            btnDepartements = new Button();
+            btnEmployesProjets = new Button();
+            btnRoles = new Button();
+            btnProjets = new Button();
+            groupBox2 = new GroupBox();
             btnSuivants = new Button();
             btnBlocPrecedent = new Button();
             btnBlocSuivant = new Button();
@@ -54,9 +64,9 @@
             label3 = new Label();
             label2 = new Label();
             label1 = new Label();
-            cbRelation = new ComboBox();
-            cbTable = new ComboBox();
             groupBox1.SuspendLayout();
+            groupBox5.SuspendLayout();
+            groupBox4.SuspendLayout();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvDonnee).BeginInit();
             groupBox3.SuspendLayout();
@@ -64,8 +74,9 @@
             // 
             // groupBox1
             // 
-            groupBox1.Controls.Add(cbRelation);
-            groupBox1.Controls.Add(cbTable);
+            groupBox1.Controls.Add(btnChangerEcran);
+            groupBox1.Controls.Add(groupBox5);
+            groupBox1.Controls.Add(groupBox4);
             groupBox1.Location = new Point(12, 12);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(216, 445);
@@ -73,9 +84,126 @@
             groupBox1.TabStop = false;
             groupBox1.Text = "Menu";
             // 
+            // btnChangerEcran
+            // 
+            btnChangerEcran.BackColor = SystemColors.ScrollBar;
+            btnChangerEcran.Location = new Point(6, 385);
+            btnChangerEcran.Name = "btnChangerEcran";
+            btnChangerEcran.Size = new Size(204, 54);
+            btnChangerEcran.TabIndex = 14;
+            btnChangerEcran.Text = "Changer d'écran";
+            btnChangerEcran.UseVisualStyleBackColor = false;
+            // 
+            // groupBox5
+            // 
+            groupBox5.Controls.Add(button8);
+            groupBox5.Controls.Add(button7);
+            groupBox5.Controls.Add(button6);
+            groupBox5.Location = new Point(6, 214);
+            groupBox5.Name = "groupBox5";
+            groupBox5.Size = new Size(204, 165);
+            groupBox5.TabIndex = 1;
+            groupBox5.TabStop = false;
+            groupBox5.Text = "Relation entre les Tables";
+            // 
+            // button8
+            // 
+            button8.BackColor = SystemColors.ControlLight;
+            button8.Location = new Point(6, 126);
+            button8.Name = "button8";
+            button8.Size = new Size(192, 23);
+            button8.TabIndex = 3;
+            button8.Text = "Employés par rôle";
+            button8.UseVisualStyleBackColor = false;
+            // 
+            // button7
+            // 
+            button7.BackColor = SystemColors.ControlLight;
+            button7.Location = new Point(6, 78);
+            button7.Name = "button7";
+            button7.Size = new Size(192, 23);
+            button7.TabIndex = 2;
+            button7.Text = "Employés par projet";
+            button7.UseVisualStyleBackColor = false;
+            // 
+            // button6
+            // 
+            button6.BackColor = SystemColors.ControlLight;
+            button6.Location = new Point(6, 31);
+            button6.Name = "button6";
+            button6.Size = new Size(192, 23);
+            button6.TabIndex = 1;
+            button6.Text = "Employés par departement";
+            button6.UseVisualStyleBackColor = false;
+            // 
+            // groupBox4
+            // 
+            groupBox4.Controls.Add(btnEmployes);
+            groupBox4.Controls.Add(btnDepartements);
+            groupBox4.Controls.Add(btnEmployesProjets);
+            groupBox4.Controls.Add(btnRoles);
+            groupBox4.Controls.Add(btnProjets);
+            groupBox4.Location = new Point(6, 31);
+            groupBox4.Name = "groupBox4";
+            groupBox4.Size = new Size(204, 165);
+            groupBox4.TabIndex = 0;
+            groupBox4.TabStop = false;
+            groupBox4.Text = "Tables";
+            // 
+            // btnEmployes
+            // 
+            btnEmployes.BackColor = SystemColors.ControlLight;
+            btnEmployes.Location = new Point(6, 22);
+            btnEmployes.Name = "btnEmployes";
+            btnEmployes.Size = new Size(192, 23);
+            btnEmployes.TabIndex = 5;
+            btnEmployes.Text = "Employés ";
+            btnEmployes.UseVisualStyleBackColor = false;
+            btnEmployes.Click += btnEmployes_Click;
+            // 
+            // btnDepartements
+            // 
+            btnDepartements.BackColor = SystemColors.ControlLight;
+            btnDepartements.Location = new Point(6, 51);
+            btnDepartements.Name = "btnDepartements";
+            btnDepartements.Size = new Size(192, 23);
+            btnDepartements.TabIndex = 4;
+            btnDepartements.Text = "Departements";
+            btnDepartements.UseVisualStyleBackColor = false;
+            btnDepartements.Click += btnDepartements_Click;
+            // 
+            // btnEmployesProjets
+            // 
+            btnEmployesProjets.BackColor = SystemColors.ControlLight;
+            btnEmployesProjets.Location = new Point(6, 135);
+            btnEmployesProjets.Name = "btnEmployesProjets";
+            btnEmployesProjets.Size = new Size(192, 23);
+            btnEmployesProjets.TabIndex = 3;
+            btnEmployesProjets.Text = "Employés -> Projets";
+            btnEmployesProjets.UseVisualStyleBackColor = false;
+            // 
+            // btnRoles
+            // 
+            btnRoles.BackColor = SystemColors.ControlLight;
+            btnRoles.Location = new Point(6, 106);
+            btnRoles.Name = "btnRoles";
+            btnRoles.Size = new Size(192, 23);
+            btnRoles.TabIndex = 2;
+            btnRoles.Text = "Rôles";
+            btnRoles.UseVisualStyleBackColor = false;
+            // 
+            // btnProjets
+            // 
+            btnProjets.BackColor = SystemColors.ControlLight;
+            btnProjets.Location = new Point(6, 77);
+            btnProjets.Name = "btnProjets";
+            btnProjets.Size = new Size(192, 23);
+            btnProjets.TabIndex = 1;
+            btnProjets.Text = "Projets";
+            btnProjets.UseVisualStyleBackColor = false;
+            // 
             // groupBox2
             // 
-            groupBox2.Controls.Add(btnChangerEcran);
             groupBox2.Controls.Add(btnSuivants);
             groupBox2.Controls.Add(btnBlocPrecedent);
             groupBox2.Controls.Add(btnBlocSuivant);
@@ -89,15 +217,6 @@
             groupBox2.TabIndex = 1;
             groupBox2.TabStop = false;
             groupBox2.Text = "Affichage  des tables";
-            // 
-            // btnChangerEcran
-            // 
-            btnChangerEcran.Location = new Point(322, 410);
-            btnChangerEcran.Name = "btnChangerEcran";
-            btnChangerEcran.Size = new Size(136, 23);
-            btnChangerEcran.TabIndex = 14;
-            btnChangerEcran.Text = "Changer d'écran";
-            btnChangerEcran.UseVisualStyleBackColor = true;
             // 
             // btnSuivants
             // 
@@ -206,7 +325,7 @@
             // 
             // btnSupprimer
             // 
-            btnSupprimer.Location = new Point(697, 220);
+            btnSupprimer.Location = new Point(697, 218);
             btnSupprimer.Name = "btnSupprimer";
             btnSupprimer.Size = new Size(83, 23);
             btnSupprimer.TabIndex = 12;
@@ -311,24 +430,6 @@
             label1.TabIndex = 0;
             label1.Text = "Prenom :";
             // 
-            // cbRelation
-            // 
-            cbRelation.FormattingEnabled = true;
-            cbRelation.Location = new Point(6, 279);
-            cbRelation.Name = "cbRelation";
-            cbRelation.Size = new Size(204, 23);
-            cbRelation.TabIndex = 1;
-            cbRelation.Text = "Relation entre les tables";
-            // 
-            // cbTable
-            // 
-            cbTable.FormattingEnabled = true;
-            cbTable.Location = new Point(6, 54);
-            cbTable.Name = "cbTable";
-            cbTable.Size = new Size(204, 23);
-            cbTable.TabIndex = 0;
-            cbTable.Text = "Tables ";
-            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -340,6 +441,8 @@
             Name = "Form1";
             Text = "Form1";
             groupBox1.ResumeLayout(false);
+            groupBox5.ResumeLayout(false);
+            groupBox4.ResumeLayout(false);
             groupBox2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvDonnee).EndInit();
             groupBox3.ResumeLayout(false);
@@ -375,7 +478,15 @@
         private Button btnSupprimer;
         private Button btnModifier;
         private Button btnTestConnexion;
-        private ComboBox cbRelation;
-        private ComboBox cbTable;
+        private GroupBox groupBox4;
+        private GroupBox groupBox5;
+        private Button btnDepartements;
+        private Button btnEmployesProjets;
+        private Button btnRoles;
+        private Button btnProjets;
+        private Button button8;
+        private Button button7;
+        private Button button6;
+        private Button btnEmployes;
     }
 }
