@@ -56,5 +56,53 @@ namespace Travail_Pratique2
             }
 
         }
+
+        private void btnProjets_Click(object sender, EventArgs e)
+        {
+
+            using (var context = new PostgreSQLDbContext())
+            // Crée un contexte Entity Framework Core pour accéder à la base de données.
+            {
+
+                var projets = context.Projets.ToList();
+
+                dgvDonnee.DataSource = null;
+
+                dgvDonnee.DataSource = projets;
+
+            }
+
+        }
+
+        private void btnRoles_Click(object sender, EventArgs e)
+        {
+            using (var context = new PostgreSQLDbContext())
+            // Crée un contexte Entity Framework Core pour accéder à la base de données.
+            {
+
+                var roles = context.Roles.ToList();
+
+                dgvDonnee.DataSource = null;
+
+                dgvDonnee.DataSource = roles;
+
+            }
+
+        }
+
+        private void btnEmployesProjets_Click(object sender, EventArgs e)
+        {
+            using (var context = new PostgreSQLDbContext())
+            // Crée un contexte Entity Framework Core pour accéder à la base de données.
+            {
+
+                var employesProjets = context.Employes_Projets.ToList();
+
+                dgvDonnee.DataSource = null;
+
+                dgvDonnee.DataSource = employesProjets;
+
+            }
+        }
     }
 }

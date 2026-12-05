@@ -181,6 +181,7 @@
             btnEmployesProjets.TabIndex = 3;
             btnEmployesProjets.Text = "Employés -> Projets";
             btnEmployesProjets.UseVisualStyleBackColor = false;
+            btnEmployesProjets.Click += btnEmployesProjets_Click;
             // 
             // btnRoles
             // 
@@ -191,6 +192,7 @@
             btnRoles.TabIndex = 2;
             btnRoles.Text = "Rôles";
             btnRoles.UseVisualStyleBackColor = false;
+            btnRoles.Click += btnRoles_Click;
             // 
             // btnProjets
             // 
@@ -201,6 +203,7 @@
             btnProjets.TabIndex = 1;
             btnProjets.Text = "Projets";
             btnProjets.UseVisualStyleBackColor = false;
+            btnProjets.Click += btnProjets_Click;
             // 
             // groupBox2
             // 
