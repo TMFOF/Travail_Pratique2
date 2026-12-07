@@ -125,6 +125,7 @@
             btnrelationEmployesProjets.TabIndex = 2;
             btnrelationEmployesProjets.Text = "Employés par projet";
             btnrelationEmployesProjets.UseVisualStyleBackColor = false;
+            btnrelationEmployesProjets.Click += btnrelationEmployesProjets_Click;
             // 
             // btnEmployesDepartements
             // 
