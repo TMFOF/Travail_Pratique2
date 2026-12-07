@@ -104,5 +104,23 @@ namespace Travail_Pratique2
 
             }
         }
+
+        private void btnEmployesDepartements_Click(object sender, EventArgs e)
+        {
+            using (var context = new PostgreSQLDbContext())
+            // Crée un contexte Entity Framework Core pour accéder à la base de données.
+            {
+                var employesDepartement = context.Employes
+                    .Include(ep => ep.departement)
+                    .Take(10000)
+                    .ToList();
+
+                dgvDonnee.DataSource = null;
+
+                dgvDonnee.DataSource = employesDepartement;
+
+            }
+
+        }
     }
 }

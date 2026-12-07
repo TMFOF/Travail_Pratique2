@@ -14,10 +14,10 @@ namespace Travail_Pratique2
         public int id_employe { get; set; }
 
         [Column("prenom")]
-        public string prenom { get; set; }
+        public required string prenom { get; set; }
 
         [Column("nom")]
-        public string nom { get; set; }
+        public required string nom { get; set; }
 
         [Column("date_embauche")]
         public DateTime date_embauche { get; set; }

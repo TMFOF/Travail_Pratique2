@@ -13,7 +13,7 @@ namespace Travail_Pratique2
         [Column("id_projet")]
         public int id_projet { get; set; }
         [Column("nom_projet")]
-        public string nom_projet { get; set; }
+        public required string nom_projet { get; set; }
         [Column("date_debut")]
         public DateTime date_debut { get; set; }
         [Column("date_fin")]
