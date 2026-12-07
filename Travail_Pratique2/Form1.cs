@@ -32,7 +32,9 @@ namespace Travail_Pratique2
             using (var context = new PostgreSQLDbContext())
             // Crée un contexte Entity Framework Core pour accéder à la base de données.
             {
-                var employes = context.Employes.ToList();
+                var employes = context.Employes
+                    .Take(10000)
+                    .ToList();
 
                 dgvDonnee.DataSource = null;
 
@@ -47,7 +49,9 @@ namespace Travail_Pratique2
             // Crée un contexte Entity Framework Core pour accéder à la base de données.
             {
 
-                var departements = context.Departements.ToList();
+                var departements = context.Departements
+                    .Take(10000)
+                    .ToList();
 
                 dgvDonnee.DataSource = null;
 
@@ -64,7 +68,9 @@ namespace Travail_Pratique2
             // Crée un contexte Entity Framework Core pour accéder à la base de données.
             {
 
-                var projets = context.Projets.ToList();
+                var projets = context.Projets
+                    .Take(10000)
+                    .ToList();
 
                 dgvDonnee.DataSource = null;
 
@@ -80,7 +86,9 @@ namespace Travail_Pratique2
             // Crée un contexte Entity Framework Core pour accéder à la base de données.
             {
 
-                var roles = context.Roles.ToList();
+                var roles = context.Roles
+                    .Take(10000)
+                    .ToList();
 
                 dgvDonnee.DataSource = null;
 
@@ -96,7 +104,9 @@ namespace Travail_Pratique2
             // Crée un contexte Entity Framework Core pour accéder à la base de données.
             {
 
-                var employesProjets = context.Employes_Projets.ToList();
+                var employesProjets = context.Employes_Projets
+                    .Take(10000)
+                    .ToList();
 
                 dgvDonnee.DataSource = null;
 
@@ -121,6 +131,34 @@ namespace Travail_Pratique2
 
             }
 
+        }
+
+        private void btnrelationEmployesProjets_Click(object sender, EventArgs e)
+        {
+            using (var context = new PostgreSQLDbContext())
+            // Crée un contexte Entity Framework Core pour accéder à la base de données.
+            {
+                var employeProjet = context.Employes
+
+                    .Include(ep => ep.Employes_Projets)
+                    .ThenInclude(ep => ep.projet)
+                    .SelectMany(e => e.Employes_Projets.Select(ep => new
+                    {
+                        e.id_employe,
+                        e.prenom,
+                        e.nom,
+                        ep.projet.nom_projet,
+                        ep.projet.date_debut,
+                        ep.projet.date_fin
+                    }))
+                    .Take(10000)
+                    .ToList();
+
+                dgvDonnee.DataSource = null;
+
+                dgvDonnee.DataSource = employeProjet;
+
+            }
         }
     }
 }

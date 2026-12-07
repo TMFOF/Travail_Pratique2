@@ -33,5 +33,7 @@ namespace Travail_Pratique2
 
         [Column("salaire")]
         public decimal? salaire { get; set; }
+
+        public ICollection<Employes_Projets> Employes_Projets { get; set; }
     }
 }
