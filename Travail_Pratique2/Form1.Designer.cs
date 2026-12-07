@@ -115,6 +115,7 @@
             btnEmployesRoles.TabIndex = 3;
             btnEmployesRoles.Text = "Employés par rôle";
             btnEmployesRoles.UseVisualStyleBackColor = false;
+            btnEmployesRoles.Click += btnEmployesRoles_Click;
             // 
             // btnrelationEmployesProjets
             // 

@@ -142,8 +142,8 @@ namespace Travail_Pratique2
 
                     .Include(ep => ep.Employes_Projets)
                     .ThenInclude(ep => ep.projet)
-                    .SelectMany(e => e.Employes_Projets.Select(ep => new
-                    {
+                    .SelectMany(e => e.Employes_Projets.Select(ep => new     //selectMany permet de parcourir les associations de chaque employé
+                    {                                                        //Le select permet de choisir directement les ionformations à récupérer.
                         e.id_employe,
                         e.prenom,
                         e.nom,
@@ -157,6 +157,34 @@ namespace Travail_Pratique2
                 dgvDonnee.DataSource = null;
 
                 dgvDonnee.DataSource = employeProjet;
+
+            }
+        }
+
+        private void btnEmployesRoles_Click(object sender, EventArgs e)
+        {
+            using (var context = new PostgreSQLDbContext())
+            // Crée un contexte Entity Framework Core pour accéder à la base de données.
+            {
+                var employeRoles = context.Employes
+
+                    .Include(ep => ep.Employes_Projets)
+                    .ThenInclude(ep => ep.role)
+                    .SelectMany(e => e.Employes_Projets.Select(ep => new     
+                    {                                                        
+                        e.id_employe,
+                        e.prenom,
+                        e.nom,
+                        ep.role.id_role,
+                        ep.role.nom_role,
+                      
+                    }))
+                    .Take(10000)
+                    .ToList();
+
+                dgvDonnee.DataSource = null;
+
+                dgvDonnee.DataSource = employeRoles;
 
             }
         }
