@@ -31,9 +31,9 @@
             groupBox1 = new GroupBox();
             btnChangerEcran = new Button();
             groupBox5 = new GroupBox();
-            button8 = new Button();
-            button7 = new Button();
-            button6 = new Button();
+            btnEmployesRoles = new Button();
+            btnrelationEmployesProjets = new Button();
+            btnEmployesDepartements = new Button();
             groupBox4 = new GroupBox();
             btnEmployes = new Button();
             btnDepartements = new Button();
@@ -96,9 +96,9 @@
             // 
             // groupBox5
             // 
-            groupBox5.Controls.Add(button8);
-            groupBox5.Controls.Add(button7);
-            groupBox5.Controls.Add(button6);
+            groupBox5.Controls.Add(btnEmployesRoles);
+            groupBox5.Controls.Add(btnrelationEmployesProjets);
+            groupBox5.Controls.Add(btnEmployesDepartements);
             groupBox5.Location = new Point(6, 214);
             groupBox5.Name = "groupBox5";
             groupBox5.Size = new Size(204, 165);
@@ -106,35 +106,36 @@
             groupBox5.TabStop = false;
             groupBox5.Text = "Relation entre les Tables";
             // 
-            // button8
+            // btnEmployesRoles
             // 
-            button8.BackColor = SystemColors.ControlLight;
-            button8.Location = new Point(6, 126);
-            button8.Name = "button8";
-            button8.Size = new Size(192, 23);
-            button8.TabIndex = 3;
-            button8.Text = "Employés par rôle";
-            button8.UseVisualStyleBackColor = false;
+            btnEmployesRoles.BackColor = SystemColors.ControlLight;
+            btnEmployesRoles.Location = new Point(6, 126);
+            btnEmployesRoles.Name = "btnEmployesRoles";
+            btnEmployesRoles.Size = new Size(192, 23);
+            btnEmployesRoles.TabIndex = 3;
+            btnEmployesRoles.Text = "Employés par rôle";
+            btnEmployesRoles.UseVisualStyleBackColor = false;
             // 
-            // button7
+            // btnrelationEmployesProjets
             // 
-            button7.BackColor = SystemColors.ControlLight;
-            button7.Location = new Point(6, 78);
-            button7.Name = "button7";
-            button7.Size = new Size(192, 23);
-            button7.TabIndex = 2;
-            button7.Text = "Employés par projet";
-            button7.UseVisualStyleBackColor = false;
+            btnrelationEmployesProjets.BackColor = SystemColors.ControlLight;
+            btnrelationEmployesProjets.Location = new Point(6, 78);
+            btnrelationEmployesProjets.Name = "btnrelationEmployesProjets";
+            btnrelationEmployesProjets.Size = new Size(192, 23);
+            btnrelationEmployesProjets.TabIndex = 2;
+            btnrelationEmployesProjets.Text = "Employés par projet";
+            btnrelationEmployesProjets.UseVisualStyleBackColor = false;
             // 
-            // button6
+            // btnEmployesDepartements
             // 
-            button6.BackColor = SystemColors.ControlLight;
-            button6.Location = new Point(6, 31);
-            button6.Name = "button6";
-            button6.Size = new Size(192, 23);
-            button6.TabIndex = 1;
-            button6.Text = "Employés par departement";
-            button6.UseVisualStyleBackColor = false;
+            btnEmployesDepartements.BackColor = SystemColors.ControlLight;
+            btnEmployesDepartements.Location = new Point(6, 31);
+            btnEmployesDepartements.Name = "btnEmployesDepartements";
+            btnEmployesDepartements.Size = new Size(192, 23);
+            btnEmployesDepartements.TabIndex = 1;
+            btnEmployesDepartements.Text = "Employés par departement";
+            btnEmployesDepartements.UseVisualStyleBackColor = false;
+            btnEmployesDepartements.Click += btnEmployesDepartements_Click;
             // 
             // groupBox4
             // 
@@ -487,9 +488,9 @@
         private Button btnEmployesProjets;
         private Button btnRoles;
         private Button btnProjets;
-        private Button button8;
-        private Button button7;
-        private Button button6;
+        private Button btnEmployesRoles;
+        private Button btnrelationEmployesProjets;
+        private Button btnEmployesDepartements;
         private Button btnEmployes;
     }
 }

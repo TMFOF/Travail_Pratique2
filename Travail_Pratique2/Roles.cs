@@ -14,6 +14,6 @@ namespace Travail_Pratique2
         [Column("id_role")]
         public int id_role {  get; set; }
         [Column("nom_role")]
-        public string nom_role { get; set; }
+        public required string nom_role { get; set; }
     }
 }
