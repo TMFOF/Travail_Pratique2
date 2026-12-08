@@ -41,6 +41,7 @@
             btnRoles = new Button();
             btnProjets = new Button();
             groupBox2 = new GroupBox();
+            lbStatut = new Label();
             btnSuivants = new Button();
             btnBlocPrecedent = new Button();
             btnBlocSuivant = new Button();
@@ -64,6 +65,7 @@
             label3 = new Label();
             label2 = new Label();
             label1 = new Label();
+            lbMessage = new Label();
             groupBox1.SuspendLayout();
             groupBox5.SuspendLayout();
             groupBox4.SuspendLayout();
@@ -210,6 +212,8 @@
             // 
             // groupBox2
             // 
+            groupBox2.Controls.Add(lbMessage);
+            groupBox2.Controls.Add(lbStatut);
             groupBox2.Controls.Add(btnSuivants);
             groupBox2.Controls.Add(btnBlocPrecedent);
             groupBox2.Controls.Add(btnBlocSuivant);
@@ -223,6 +227,15 @@
             groupBox2.TabIndex = 1;
             groupBox2.TabStop = false;
             groupBox2.Text = "Affichage  des tables";
+            // 
+            // lbStatut
+            // 
+            lbStatut.AutoSize = true;
+            lbStatut.Location = new Point(6, 414);
+            lbStatut.Name = "lbStatut";
+            lbStatut.Size = new Size(100, 15);
+            lbStatut.TabIndex = 7;
+            lbStatut.Text = "Téléchargement : ";
             // 
             // btnSuivants
             // 
@@ -436,6 +449,14 @@
             label1.TabIndex = 0;
             label1.Text = "Prenom :";
             // 
+            // lbMessage
+            // 
+            lbMessage.AutoSize = true;
+            lbMessage.Location = new Point(126, 414);
+            lbMessage.Name = "lbMessage";
+            lbMessage.Size = new Size(0, 15);
+            lbMessage.TabIndex = 8;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -450,6 +471,7 @@
             groupBox5.ResumeLayout(false);
             groupBox4.ResumeLayout(false);
             groupBox2.ResumeLayout(false);
+            groupBox2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvDonnee).EndInit();
             groupBox3.ResumeLayout(false);
             groupBox3.PerformLayout();
@@ -479,7 +501,6 @@
         private TextBox tbNom;
         private TextBox tbPrenom;
         private Button btnAjouter;
-        private Button btnChangerEcran;
         private Button btnEnregister;
         private Button btnSupprimer;
         private Button btnModifier;
@@ -494,5 +515,8 @@
         private Button btnrelationEmployesProjets;
         private Button btnEmployesDepartements;
         private Button btnEmployes;
+        private Button btnChangerEcran;
+        private Label lbStatut;
+        private Label lbMessage;
     }
 }
