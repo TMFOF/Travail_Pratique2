@@ -41,6 +41,7 @@
             btnRoles = new Button();
             btnProjets = new Button();
             groupBox2 = new GroupBox();
+            lbMessage = new Label();
             lbStatut = new Label();
             btnSuivants = new Button();
             btnBlocPrecedent = new Button();
@@ -65,7 +66,6 @@
             label3 = new Label();
             label2 = new Label();
             label1 = new Label();
-            lbMessage = new Label();
             groupBox1.SuspendLayout();
             groupBox5.SuspendLayout();
             groupBox4.SuspendLayout();
@@ -228,6 +228,14 @@
             groupBox2.TabStop = false;
             groupBox2.Text = "Affichage  des tables";
             // 
+            // lbMessage
+            // 
+            lbMessage.AutoSize = true;
+            lbMessage.Location = new Point(126, 414);
+            lbMessage.Name = "lbMessage";
+            lbMessage.Size = new Size(0, 15);
+            lbMessage.TabIndex = 8;
+            // 
             // lbStatut
             // 
             lbStatut.AutoSize = true;
@@ -245,6 +253,7 @@
             btnSuivants.TabIndex = 6;
             btnSuivants.Text = ">>";
             btnSuivants.UseVisualStyleBackColor = true;
+            btnSuivants.Click += btnSuivants_Click;
             // 
             // btnBlocPrecedent
             // 
@@ -254,6 +263,7 @@
             btnBlocPrecedent.TabIndex = 5;
             btnBlocPrecedent.Text = "|<";
             btnBlocPrecedent.UseVisualStyleBackColor = true;
+            btnBlocPrecedent.Click += btnBlocPrecedent_Click;
             // 
             // btnBlocSuivant
             // 
@@ -263,6 +273,7 @@
             btnBlocSuivant.TabIndex = 4;
             btnBlocSuivant.Text = ">|";
             btnBlocSuivant.UseVisualStyleBackColor = true;
+            btnBlocSuivant.Click += btnBlocSuivant_Click;
             // 
             // btnSuivant
             // 
@@ -272,6 +283,7 @@
             btnSuivant.TabIndex = 3;
             btnSuivant.Text = ">";
             btnSuivant.UseVisualStyleBackColor = true;
+            btnSuivant.Click += btnSuivant_Click;
             // 
             // btnPrecedent
             // 
@@ -281,6 +293,7 @@
             btnPrecedent.TabIndex = 2;
             btnPrecedent.Text = "<";
             btnPrecedent.UseVisualStyleBackColor = true;
+            btnPrecedent.Click += btnPrecedent_Click;
             // 
             // btnPrecedents
             // 
@@ -290,6 +303,7 @@
             btnPrecedents.TabIndex = 1;
             btnPrecedents.Text = "<<";
             btnPrecedents.UseVisualStyleBackColor = true;
+            btnPrecedents.Click += btnPrecedents_Click;
             // 
             // dgvDonnee
             // 
@@ -448,14 +462,6 @@
             label1.Size = new Size(55, 15);
             label1.TabIndex = 0;
             label1.Text = "Prenom :";
-            // 
-            // lbMessage
-            // 
-            lbMessage.AutoSize = true;
-            lbMessage.Location = new Point(126, 414);
-            lbMessage.Name = "lbMessage";
-            lbMessage.Size = new Size(0, 15);
-            lbMessage.TabIndex = 8;
             // 
             // Form1
             // 
