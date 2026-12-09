@@ -12,10 +12,10 @@ namespace Travail_Pratique2
     [PrimaryKey(nameof(id_employe), nameof(id_projet))]
     public class Employes_Projets
     {
-        [Key]
+        
         [Column("id_employe")]
         public int id_employe { get; set; }
-        [Key]
+        
         [Column("id_projet")]
         public int id_projet { get; set; }
         [Column("id_role")]
