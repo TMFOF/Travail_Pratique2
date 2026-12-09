@@ -26,22 +26,40 @@ namespace Travail_Pratique2
 
         }
 
-        private void ChargerEmployes()
+
+        private async Task ChargerEmployesAsync()
         {
-            using (var context = new PostgreSQLDbContext())
+            try
             {
-                var total = context.Employes.Count();
+                afficherStatut("Chargement des employés en cours...");
 
-                var employes = context.Employes
-                    .OrderBy(e => e.id_employe)
-                    .Skip(decalage)
-                    .Take(tailleBloc)
-                    .ToList();
+                using (var context = new PostgreSQLDbContext())
+                {
+                    // Récupérer le nombre total d'employés
+                    int total = await context.Employes.CountAsync();
 
-                dgvDonnee.DataSource = null;
-                dgvDonnee.DataSource = employes;
+                    // Récupérer les employés selon la position actuelle
+                    var employes = await context.Employes
+                        .OrderBy(e => e.id_employe)
+                        .Skip(decalage)
+                        .Take(tailleBloc)
+                        .ToListAsync();
+
+                    // Afficher les résultats
+                    dgvDonnee.DataSource = null;
+                    dgvDonnee.DataSource = employes;
+
+                    afficherStatut(
+                        $"Affichage de {employes.Count} employés sur {total}"
+                    );
+                }
+            }
+            catch (Exception ex)
+            {
+                afficherStatut("Erreur : " + ex.Message);
             }
         }
+
 
         private void button12_Click(object sender, EventArgs e)
         {
@@ -69,17 +87,8 @@ namespace Travail_Pratique2
             using (var context = new PostgreSQLDbContext())
             // Crée un contexte Entity Framework Core pour accéder à la base de données.
             {
-                afficherStatut("Téléchargement des données en cours");
-                var employes = await context.Employes
-                    .Take(10000)
-                    .ToListAsync();
-
-                dgvDonnee.DataSource = null;
-
-                dgvDonnee.DataSource = employes;
-
-                afficherStatut("Téléchargement terminé ( " + employes.Count + " ) données" + " trouvées");
-
+                decalage = 0;
+                await ChargerEmployesAsync();
             }
         }
 
@@ -240,73 +249,70 @@ namespace Travail_Pratique2
             }
         }
 
-        private void btnPrecedent_Click(object sender, EventArgs e)
+        private async void btnPrecedent_Click(object sender, EventArgs e)
         {
             if (decalage > 0)
             {
                 decalage--;
-                ChargerEmployes();
+                await ChargerEmployesAsync();
             }
         }
 
-        private void btnSuivant_Click(object sender, EventArgs e)
+        private async void btnSuivant_Click(object sender, EventArgs e)
         {
             using (var context = new PostgreSQLDbContext())
             {
-                int total = context.Employes.Count();
+                int total = await context.Employes.CountAsync();
 
-                if (decalage < total - tailleBloc)
+                if (decalage < Math.Max(0, total - tailleBloc))
                 {
                     decalage++;
-                    ChargerEmployes();
+                    await ChargerEmployesAsync();
                 }
             }
         }
 
-        private void btnPrecedents_Click(object sender, EventArgs e)
+        private async void btnPrecedents_Click(object sender, EventArgs e)
         {
-            decalage -= tailleBloc;
+            decalage = Math.Max(0, decalage - tailleBloc);
 
-            if (decalage < 0)
-                decalage = 0;
-
-            ChargerEmployes();
+            await ChargerEmployesAsync();
         }
 
-        private void btnSuivants_Click(object sender, EventArgs e)
+        private async void btnSuivants_Click(object sender, EventArgs e)
         {
             using (var context = new PostgreSQLDbContext())
             {
-                int total = context.Employes.Count();
+                int total = await context.Employes.CountAsync();
 
                 if (decalage + tailleBloc < total)
                 {
-                    decalage += tailleBloc;
+                    decalage = Math.Min(
+                        decalage + tailleBloc,
+                        Math.Max(0, total - tailleBloc)
+                    );
 
-                    if (decalage + tailleBloc > total)
-                        decalage = Math.Max(0, total - tailleBloc);
-
-                    ChargerEmployes();
+                    await ChargerEmployesAsync();
                 }
             }
         }
 
-        private void btnBlocPrecedent_Click(object sender, EventArgs e)
+        private async void btnBlocPrecedent_Click(object sender, EventArgs e)
         {
             decalage = 0;
 
-            ChargerEmployes();
+            await ChargerEmployesAsync();
         }
 
-        private void btnBlocSuivant_Click(object sender, EventArgs e)
+        private async void btnBlocSuivant_Click(object sender, EventArgs e)
         {
             using (var context = new PostgreSQLDbContext())
             {
-                int total = context.Employes.Count();
+                int total = await context.Employes.CountAsync();
 
                 decalage = Math.Max(0, total - tailleBloc);
 
-                ChargerEmployes();
+                await ChargerEmployesAsync();
             }
         }
     }
