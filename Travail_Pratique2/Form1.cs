@@ -340,5 +340,13 @@ namespace Travail_Pratique2
 
             await ChargerTableActiveAsync();
         }
+
+        private void btnAjouter_Click(object sender, EventArgs e)
+        {
+            FormAjouterEnregistrement formulaire =
+            new FormAjouterEnregistrement(tableActive);
+
+            formulaire.ShowDialog();
+        }
     }
 }
