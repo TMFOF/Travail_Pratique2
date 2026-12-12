@@ -13,6 +13,8 @@ namespace Travail_Pratique2
         // Nombre d'enregistrements affichés
         private const int tailleBloc = 10000;
 
+        private string tableActive = "Employes";
+
         public Form1()
         {
             InitializeComponent();
@@ -26,31 +28,160 @@ namespace Travail_Pratique2
 
         }
 
+        private async Task<int> CompterEnregistrementsAsync()
+        {
+            using (var context = new PostgreSQLDbContext())
+            {
+                switch (tableActive)
+                {
+                    case "Employes":
+                        return await context.Employes.CountAsync();
 
-        private async Task ChargerEmployesAsync()
+                    case "Departements":
+                        return await context.Departements.CountAsync();
+
+                    case "Projets":
+                        return await context.Projets.CountAsync();
+
+                    case "Roles":
+                        return await context.Roles.CountAsync();
+
+                    case "Employes_Projets":
+                        return await context.Employes_Projets.CountAsync();
+
+                    case "EmployesDepartements":
+                        return await context.Employes.CountAsync();
+
+                    case "EmployesProjets":
+                        return await context.Employes_Projets.CountAsync();
+
+                    case "EmployesRoles":
+                        return await context.Employes_Projets.CountAsync();
+
+                    default:
+                        return 0;
+                }
+            }
+        }
+
+
+        private async Task ChargerTableActiveAsync()
         {
             try
             {
-                afficherStatut("Chargement des employés en cours...");
+                afficherStatut("Chargement des données...");
 
                 using (var context = new PostgreSQLDbContext())
                 {
-                    // Récupérer le nombre total d'employés
-                    int total = await context.Employes.CountAsync();
+                    int total = await CompterEnregistrementsAsync();
 
-                    // Récupérer les employés selon la position actuelle
-                    var employes = await context.Employes
-                        .OrderBy(e => e.id_employe)
-                        .Skip(decalage)
-                        .Take(tailleBloc)
-                        .ToListAsync();
+                    switch (tableActive)
+                    {
+                        case "Employes":
+                            dgvDonnee.DataSource = await context.Employes
+                                .OrderBy(e => e.id_employe)
+                                .Skip(decalage)
+                                .Take(tailleBloc)
+                                .ToListAsync();
+                            break;
 
-                    // Afficher les résultats
-                    dgvDonnee.DataSource = null;
-                    dgvDonnee.DataSource = employes;
+                        case "Departements":
+                            dgvDonnee.DataSource = await context.Departements
+                                .OrderBy(d => d.id_departement)
+                                .Skip(decalage)
+                                .Take(tailleBloc)
+                                .ToListAsync();
+                            break;
+
+                        case "Projets":
+                            dgvDonnee.DataSource = await context.Projets
+                                .OrderBy(p => p.id_projet)
+                                .Skip(decalage)
+                                .Take(tailleBloc)
+                                .ToListAsync();
+                            break;
+
+                        case "Roles":
+                            dgvDonnee.DataSource = await context.Roles
+                                .OrderBy(r => r.id_role)
+                                .Skip(decalage)
+                                .Take(tailleBloc)
+                                .ToListAsync();
+                            break;
+
+                        case "Employes_Projets":
+                            dgvDonnee.DataSource = await context.Employes_Projets
+                                .OrderBy(ep => ep.id_employe)
+                                .ThenBy(ep => ep.id_projet)
+                                .Skip(decalage)
+                                .Take(tailleBloc)
+                                .ToListAsync();
+                            break;
+
+                        case "EmployesDepartements":
+                            dgvDonnee.DataSource = await context.Employes
+                                .OrderBy(e => e.id_employe)
+                                .Skip(decalage)
+                                .Take(tailleBloc)
+                                .Select(e => new
+                                {
+                                    e.id_employe,
+                                    e.prenom,
+                                    e.nom,
+                                    e.id_departement,
+                                    nom_departement = e.departement != null
+                                        ? e.departement.nom_departement
+                                        : null
+                                })
+                                .ToListAsync();
+                            break;
+
+                        case "EmployesProjets":
+                            dgvDonnee.DataSource = await context.Employes_Projets
+                                .OrderBy(ep => ep.id_employe)
+                                .ThenBy(ep => ep.id_projet)
+                                .Skip(decalage)
+                                .Take(tailleBloc)
+                                .Select(ep => new
+                                {
+                                    ep.id_employe,
+                                    prenom = ep.employe!.prenom,
+                                    nom = ep.employe!.nom,
+                                    ep.id_projet,
+                                    nom_projet = ep.projet!.nom_projet,
+                                    ep.projet.date_debut,
+                                    ep.projet.date_fin
+                                })
+                                .ToListAsync();
+                            break;
+
+                        case "EmployesRoles":
+                            dgvDonnee.DataSource = await context.Employes_Projets
+                                .OrderBy(ep => ep.id_employe)
+                                .ThenBy(ep => ep.id_projet)
+                                .Skip(decalage)
+                                .Take(tailleBloc)
+                                .Select(ep => new
+                                {
+                                    ep.id_employe,
+                                    prenom = ep.employe!.prenom,
+                                    nom = ep.employe!.nom,
+                                    ep.id_projet,
+                                    ep.id_role,
+                                    nom_role = ep.role!.nom_role
+                                })
+                                .ToListAsync();
+                            break;
+
+                        default:
+                            afficherStatut("Table inconnue.");
+                            return;
+                    }
 
                     afficherStatut(
-                        $"Affichage de {employes.Count} employés sur {total}"
+                        $"Table : {tableActive} | " +
+                        $"Position : {decalage} | " +
+                        $"Total : {total}"
                     );
                 }
             }
@@ -59,6 +190,7 @@ namespace Travail_Pratique2
                 afficherStatut("Erreur : " + ex.Message);
             }
         }
+
 
 
         private void button12_Click(object sender, EventArgs e)
@@ -84,169 +216,71 @@ namespace Travail_Pratique2
         private async void btnEmployes_Click(object sender, EventArgs e)
         {
 
-            using (var context = new PostgreSQLDbContext())
-            // Crée un contexte Entity Framework Core pour accéder à la base de données.
-            {
-                decalage = 0;
-                await ChargerEmployesAsync();
-            }
+            tableActive = "Employes";
+            decalage = 0;
+
+            await ChargerTableActiveAsync();
         }
 
 
         private async void btnDepartements_Click(object sender, EventArgs e)
         {
-            afficherStatut("Téléchargement des données en cours");
-            using (var context = new PostgreSQLDbContext())
-            // Crée un contexte Entity Framework Core pour accéder à la base de données.
-            {
+            tableActive = "Departements";
+            decalage = 0;
 
-                var departements = await context.Departements
-                    .Take(10000)
-                    .ToListAsync();
-
-                dgvDonnee.DataSource = null;
-
-                dgvDonnee.DataSource = departements;
-
-                afficherStatut("Téléchargement terminé ( " + departements.Count + " ) données" + " trouvées");
-
-            }
+            await ChargerTableActiveAsync();
 
         }
 
         private async void btnProjets_Click(object sender, EventArgs e)
         {
-            afficherStatut("Téléchargement des données en cours");
-            using (var context = new PostgreSQLDbContext())
-            // Crée un contexte Entity Framework Core pour accéder à la base de données.
-            {
+            tableActive = "Projets";
+            decalage = 0;
 
-                var projets = await context.Projets
-                    .Take(10000)
-                    .ToListAsync();
-
-                dgvDonnee.DataSource = null;
-
-                dgvDonnee.DataSource = projets;
-                afficherStatut("Téléchargement terminé ( " + projets.Count + " ) données" + " trouvées");
-            }
+            await ChargerTableActiveAsync();
 
         }
 
         private async void btnRoles_Click(object sender, EventArgs e)
         {
-            afficherStatut("Téléchargement des données en cours");
-            using (var context = new PostgreSQLDbContext())
-            // Crée un contexte Entity Framework Core pour accéder à la base de données.
-            {
+            tableActive = "Roles";
+            decalage = 0;
 
-                var roles = await context.Roles
-                    .Take(10000)
-                    .ToListAsync();
-
-                dgvDonnee.DataSource = null;
-
-                dgvDonnee.DataSource = roles;
-                afficherStatut("Téléchargement terminé ( " + roles.Count + " ) données" + " trouvées");
-            }
+            await ChargerTableActiveAsync();
 
         }
 
         private async void btnEmployesProjets_Click(object sender, EventArgs e)
         {
-            afficherStatut("Téléchargement des données en cours");
-            using (var context = new PostgreSQLDbContext())
-            // Crée un contexte Entity Framework Core pour accéder à la base de données.
-            {
+            tableActive = "Employes_Projets";
+            decalage = 0;
 
-                var employesProjets = await context.Employes_Projets
-                    .Take(10000)
-                    .ToListAsync();
-
-                dgvDonnee.DataSource = null;
-
-                dgvDonnee.DataSource = employesProjets;
-                afficherStatut("Téléchargement terminé ( " + employesProjets.Count + " ) données" + " trouvées");
-            }
+            await ChargerTableActiveAsync();
         }
 
         private async void btnEmployesDepartements_Click(object sender, EventArgs e)
         {
-            afficherStatut("Téléchargement des données en cours");
-            using (var context = new PostgreSQLDbContext())
-            // Crée un contexte Entity Framework Core pour accéder à la base de données.
-            {
-                var employesDepartement = await context.Employes
-                    .Include(ep => ep.departement)
-                    .Take(10000)
-                    .ToListAsync();
+            tableActive = "EmployesDepartements";
+            decalage = 0;
 
-                dgvDonnee.DataSource = null;
-
-                dgvDonnee.DataSource = employesDepartement;
-                afficherStatut("Téléchargement terminé ( " + employesDepartement.Count + " ) données" + " trouvées");
-
-            }
+            await ChargerTableActiveAsync();
 
         }
 
         private async void btnrelationEmployesProjets_Click(object sender, EventArgs e)
         {
-            afficherStatut("Téléchargement des données en cours");
-            using (var context = new PostgreSQLDbContext())
-            // Crée un contexte Entity Framework Core pour accéder à la base de données.
-            {
-                var employeProjet = await context.Employes
+            tableActive = "EmployesProjets";
+            decalage = 0;
 
-                    .Include(ep => ep.Employes_Projets)
-                    .ThenInclude(ep => ep.projet)
-                    .SelectMany(e => e.Employes_Projets.Select(ep => new     //selectMany permet de parcourir les associations de chaque employé
-                    {                                                        //Le select permet de choisir directement les ionformations à récupérer.
-                        e.id_employe,
-                        e.prenom,
-                        e.nom,
-                        ep.projet.nom_projet,
-                        ep.projet.date_debut,
-                        ep.projet.date_fin
-                    }))
-                    .Take(10000)
-                    .ToListAsync();
-
-                dgvDonnee.DataSource = null;
-
-                dgvDonnee.DataSource = employeProjet;
-                afficherStatut("Téléchargement terminé ( " + employeProjet.Count + " ) données" + " trouvées");
-
-            }
+            await ChargerTableActiveAsync();
         }
 
         private async void btnEmployesRoles_Click(object sender, EventArgs e)
         {
-            afficherStatut("Téléchargement des données en cours");
-            using (var context = new PostgreSQLDbContext())
-            // Crée un contexte Entity Framework Core pour accéder à la base de données.
-            {
-                var employeRoles = await context.Employes
+            tableActive = "EmployesRoles";
+            decalage = 0;
 
-                    .Include(ep => ep.Employes_Projets)
-                    .ThenInclude(er => er.role)
-                    .SelectMany(e => e.Employes_Projets.Select(er => new
-                    {
-                        e.id_employe,
-                        e.prenom,
-                        e.nom,
-                        er.role.id_role,
-                        er.role.nom_role,
-
-                    }))
-                    .Take(10000)
-                    .ToListAsync();
-
-                dgvDonnee.DataSource = null;
-
-                dgvDonnee.DataSource = employeRoles;
-                afficherStatut("Téléchargement terminé ( " + employeRoles.Count + " ) données" + " trouvées");
-            }
+            await ChargerTableActiveAsync();
         }
 
         private async void btnPrecedent_Click(object sender, EventArgs e)
@@ -254,21 +288,18 @@ namespace Travail_Pratique2
             if (decalage > 0)
             {
                 decalage--;
-                await ChargerEmployesAsync();
+                await ChargerTableActiveAsync();
             }
         }
 
         private async void btnSuivant_Click(object sender, EventArgs e)
         {
-            using (var context = new PostgreSQLDbContext())
-            {
-                int total = await context.Employes.CountAsync();
+            int total = await CompterEnregistrementsAsync();
 
-                if (decalage < Math.Max(0, total - tailleBloc))
-                {
-                    decalage++;
-                    await ChargerEmployesAsync();
-                }
+            if (decalage < total - 1)
+            {
+                decalage++;
+                await ChargerTableActiveAsync();
             }
         }
 
@@ -276,24 +307,21 @@ namespace Travail_Pratique2
         {
             decalage = Math.Max(0, decalage - tailleBloc);
 
-            await ChargerEmployesAsync();
+            await ChargerTableActiveAsync();
         }
 
         private async void btnSuivants_Click(object sender, EventArgs e)
         {
-            using (var context = new PostgreSQLDbContext())
+            int total = await CompterEnregistrementsAsync();
+
+            if (decalage + tailleBloc < total)
             {
-                int total = await context.Employes.CountAsync();
+                decalage = Math.Min(
+                    decalage + tailleBloc,
+                    Math.Max(0, total - tailleBloc)
+                );
 
-                if (decalage + tailleBloc < total)
-                {
-                    decalage = Math.Min(
-                        decalage + tailleBloc,
-                        Math.Max(0, total - tailleBloc)
-                    );
-
-                    await ChargerEmployesAsync();
-                }
+                await ChargerTableActiveAsync();
             }
         }
 
@@ -301,19 +329,16 @@ namespace Travail_Pratique2
         {
             decalage = 0;
 
-            await ChargerEmployesAsync();
+            await ChargerTableActiveAsync();
         }
 
         private async void btnBlocSuivant_Click(object sender, EventArgs e)
         {
-            using (var context = new PostgreSQLDbContext())
-            {
-                int total = await context.Employes.CountAsync();
+            int total = await CompterEnregistrementsAsync();
 
-                decalage = Math.Max(0, total - tailleBloc);
+            decalage = Math.Max(0, total - tailleBloc);
 
-                await ChargerEmployesAsync();
-            }
+            await ChargerTableActiveAsync();
         }
     }
 }
