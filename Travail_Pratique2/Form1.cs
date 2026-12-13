@@ -18,6 +18,10 @@ namespace Travail_Pratique2
         private List<Departements> departementsAjoutes =
         new List<Departements>();
 
+
+        private List<Departements> departementsModifies =
+        new List<Departements>();
+
         public Form1()
         {
             InitializeComponent();
@@ -66,6 +70,41 @@ namespace Travail_Pratique2
                 }
             }
         }
+
+
+        private bool ModificationsEnAttente()
+        {
+            if (departementsAjoutes.Count > 0)
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+
+        private bool ConfirmerChangementEcran()
+        {
+            if (ModificationsEnAttente())
+            {
+                DialogResult resultat = MessageBox.Show(
+                    "Vous avez des modifications non enregistrées.\n" +
+                    "Voulez-vous changer d'écran sans enregistrer ?",
+                    "Attention",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning
+                );
+
+                if (resultat == DialogResult.No)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+
 
 
         private async Task ChargerTableActiveAsync()
@@ -230,6 +269,10 @@ namespace Travail_Pratique2
 
         private async void btnEmployes_Click(object sender, EventArgs e)
         {
+            if (!ConfirmerChangementEcran())
+            {
+                return;
+            }
 
             tableActive = "Employes";
             decalage = 0;
@@ -240,6 +283,12 @@ namespace Travail_Pratique2
 
         private async void btnDepartements_Click(object sender, EventArgs e)
         {
+
+            if (!ConfirmerChangementEcran())
+            {
+                return;
+            }
+
             tableActive = "Departements";
             decalage = 0;
 
