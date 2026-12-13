@@ -25,18 +25,41 @@ namespace Travail_Pratique2
             AfficherPanel();
         }
 
+
         private void AfficherPanel()
         {
-            // Masquer le panneau.
-            panelDepartements.Visible = false;
+            // Masquer tous les panneaux.
+            panelDepartements.Enabled = false;
+            panelEmployes.Enabled = false;
+            panelProjets.Enabled = false;
+            panelRoles.Enabled = false;
+            panelEmployesProjets.Enabled = false;
 
+            // Afficher uniquement le panneau correspondant.
             switch (tableActive)
             {
                 case "Departements":
-                    panelDepartements.Visible = true;
+                    panelDepartements.Enabled = true;
+                    break;
+
+                case "Employes":
+                    panelEmployes.Enabled = true;
+                    break;
+
+                case "Projets":
+                    panelProjets.Enabled = true;
+                    break;
+
+                case "Roles":
+                    panelRoles.Enabled = true;
+                    break;
+
+                case "Employes_Projets":
+                    panelEmployesProjets.Enabled = true;
                     break;
             }
         }
+
 
         private void btnAnnuler_Click(object sender, EventArgs e)
         {
