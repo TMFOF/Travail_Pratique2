@@ -15,6 +15,9 @@ namespace Travail_Pratique2
 
         private string tableActive = "Employes";
 
+        private List<Departements> departementsAjoutes =
+        new List<Departements>();
+
         public Form1()
         {
             InitializeComponent();
@@ -86,11 +89,23 @@ namespace Travail_Pratique2
                             break;
 
                         case "Departements":
-                            dgvDonnee.DataSource = await context.Departements
+
+                            // Récupérer les départements de PostgreSQL.
+                            var departements = await context.Departements
                                 .OrderBy(d => d.id_departement)
                                 .Skip(decalage)
                                 .Take(tailleBloc)
                                 .ToListAsync();
+
+                            // Ajouter les nouveaux départements en attente
+                            // dans les places disponibles du bloc.
+                            departements.AddRange(
+                                departementsAjoutes.Take(tailleBloc - departements.Count)
+                            );
+
+                            // Afficher les données.
+                            dgvDonnee.DataSource = departements;
+
                             break;
 
                         case "Projets":
@@ -341,12 +356,133 @@ namespace Travail_Pratique2
             await ChargerTableActiveAsync();
         }
 
-        private void btnAjouter_Click(object sender, EventArgs e)
+        private async void btnAjouter_Click(object sender, EventArgs e)
         {
             FormAjouterEnregistrement formulaire =
-            new FormAjouterEnregistrement(tableActive);
+        new FormAjouterEnregistrement(tableActive);
 
-            formulaire.ShowDialog();
+            if (formulaire.ShowDialog() == DialogResult.OK)
+            {
+                switch (tableActive)
+                {
+                    case "Departements":
+
+                        Departements nouveau =
+                            formulaire.NouveauDepartement;
+
+                        departementsAjoutes.Add(nouveau);
+
+                        await ChargerTableActiveAsync();
+
+                        afficherStatut(
+                            "Département ajouté temporairement. " +
+                            "Veuillez enregistrer les modifications."
+                        );
+
+                        break;
+                }
+            }
+        }
+
+
+
+        private async Task EnregistrerDepartementsAsync()
+        {
+            // Vérifier s'il existe des ajouts en attente.
+            if (departementsAjoutes.Count == 0)
+            {
+                MessageBox.Show("Aucune modification à enregistrer.");
+                return;
+            }
+
+            try
+            {
+                using (var context = new PostgreSQLDbContext())
+                {
+                    // Vérifier les doublons dans la base de données.
+                    foreach (var departement in departementsAjoutes)
+                    {
+                        bool existe = await context.Departements.AnyAsync(
+                            d => d.nom_departement == departement.nom_departement
+                        );
+
+                        if (existe)
+                        {
+                            MessageBox.Show(
+                                "Le département " +
+                                departement.nom_departement +
+                                " existe déjà."
+                            );
+
+                            return;
+                        }
+
+                        // Vérifier les doublons dans la liste temporaire.
+                        int nombre = departementsAjoutes.Count(
+                            d => d.nom_departement == departement.nom_departement
+                        );
+
+                        if (nombre > 1)
+                        {
+                            MessageBox.Show(
+                                "Le département " +
+                                departement.nom_departement +
+                                " a été ajouté plusieurs fois."
+                            );
+
+                            return;
+                        }
+                    }
+
+                    // Demander une confirmation.
+                    DialogResult confirmation = MessageBox.Show(
+                        "Voulez-vous enregistrer les modifications ?",
+                        "Confirmation",
+                        MessageBoxButtons.YesNo,
+                        MessageBoxIcon.Question
+                    );
+
+                    if (confirmation != DialogResult.Yes)
+                    {
+                        return;
+                    }
+
+                    // Préparer les ajouts.
+                    context.Departements.AddRange(departementsAjoutes);
+
+                    // Enregistrer dans PostgreSQL.
+                    await context.SaveChangesAsync();
+
+                    // Vider la liste temporaire.
+                    departementsAjoutes.Clear();
+                }
+
+                // Actualiser le DataGridView.
+                await ChargerTableActiveAsync();
+
+                MessageBox.Show("Enregistrement réussi !");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Erreur : " + ex.Message);
+            }
+        }
+
+
+        private async void btnEnregister_Click(object sender, EventArgs e)
+        {
+            switch (tableActive)
+            {
+                case "Departements":
+                    await EnregistrerDepartementsAsync();
+                    break;
+
+                default:
+                    MessageBox.Show(
+                        "La sauvegarde de cette table n'est pas encore disponible."
+                    );
+                    break;
+            }
         }
     }
 }

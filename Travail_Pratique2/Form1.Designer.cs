@@ -335,6 +335,7 @@
             btnEnregister.TabIndex = 13;
             btnEnregister.Text = "Enregistrer";
             btnEnregister.UseVisualStyleBackColor = true;
+            btnEnregister.Click += btnEnregister_Click;
             // 
             // btnSupprimer
             // 
