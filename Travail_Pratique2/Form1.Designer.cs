@@ -56,16 +56,6 @@
             btnSupprimer = new Button();
             btnModifier = new Button();
             btnAjouter = new Button();
-            tbSalaire = new TextBox();
-            tbDateFin = new TextBox();
-            tbDateEmbauche = new TextBox();
-            tbNom = new TextBox();
-            tbPrenom = new TextBox();
-            label5 = new Label();
-            label4 = new Label();
-            label3 = new Label();
-            label2 = new Label();
-            label1 = new Label();
             groupBox1.SuspendLayout();
             groupBox5.SuspendLayout();
             groupBox4.SuspendLayout();
@@ -320,16 +310,6 @@
             groupBox3.Controls.Add(btnSupprimer);
             groupBox3.Controls.Add(btnModifier);
             groupBox3.Controls.Add(btnAjouter);
-            groupBox3.Controls.Add(tbSalaire);
-            groupBox3.Controls.Add(tbDateFin);
-            groupBox3.Controls.Add(tbDateEmbauche);
-            groupBox3.Controls.Add(tbNom);
-            groupBox3.Controls.Add(tbPrenom);
-            groupBox3.Controls.Add(label5);
-            groupBox3.Controls.Add(label4);
-            groupBox3.Controls.Add(label3);
-            groupBox3.Controls.Add(label2);
-            groupBox3.Controls.Add(label1);
             groupBox3.Location = new Point(7, 460);
             groupBox3.Name = "groupBox3";
             groupBox3.Size = new Size(1109, 253);
@@ -355,6 +335,7 @@
             btnEnregister.TabIndex = 13;
             btnEnregister.Text = "Enregistrer";
             btnEnregister.UseVisualStyleBackColor = true;
+            btnEnregister.Click += btnEnregister_Click;
             // 
             // btnSupprimer
             // 
@@ -382,86 +363,7 @@
             btnAjouter.TabIndex = 10;
             btnAjouter.Text = "Ajouter";
             btnAjouter.UseVisualStyleBackColor = true;
-            // 
-            // tbSalaire
-            // 
-            tbSalaire.Location = new Point(563, 172);
-            tbSalaire.Name = "tbSalaire";
-            tbSalaire.Size = new Size(166, 23);
-            tbSalaire.TabIndex = 9;
-            // 
-            // tbDateFin
-            // 
-            tbDateFin.Location = new Point(564, 133);
-            tbDateFin.Name = "tbDateFin";
-            tbDateFin.Size = new Size(165, 23);
-            tbDateFin.TabIndex = 8;
-            // 
-            // tbDateEmbauche
-            // 
-            tbDateEmbauche.Location = new Point(600, 99);
-            tbDateEmbauche.Name = "tbDateEmbauche";
-            tbDateEmbauche.Size = new Size(129, 23);
-            tbDateEmbauche.TabIndex = 7;
-            // 
-            // tbNom
-            // 
-            tbNom.Location = new Point(548, 69);
-            tbNom.Name = "tbNom";
-            tbNom.Size = new Size(181, 23);
-            tbNom.TabIndex = 6;
-            // 
-            // tbPrenom
-            // 
-            tbPrenom.Location = new Point(563, 32);
-            tbPrenom.Name = "tbPrenom";
-            tbPrenom.Size = new Size(166, 23);
-            tbPrenom.TabIndex = 5;
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Location = new Point(507, 175);
-            label5.Name = "label5";
-            label5.Size = new Size(50, 15);
-            label5.TabIndex = 4;
-            label5.Text = "Salaire : ";
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Location = new Point(502, 136);
-            label4.Name = "label4";
-            label4.Size = new Size(56, 15);
-            label4.TabIndex = 3;
-            label4.Text = "Date_fin :";
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Location = new Point(493, 103);
-            label3.Name = "label3";
-            label3.Size = new Size(101, 15);
-            label3.TabIndex = 2;
-            label3.Text = "Date_embauche : ";
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Location = new Point(502, 72);
-            label2.Name = "label2";
-            label2.Size = new Size(40, 15);
-            label2.TabIndex = 1;
-            label2.Text = "Nom :";
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new Point(502, 35);
-            label1.Name = "label1";
-            label1.Size = new Size(55, 15);
-            label1.TabIndex = 0;
-            label1.Text = "Prenom :";
+            btnAjouter.Click += btnAjouter_Click;
             // 
             // Form1
             // 
@@ -480,7 +382,6 @@
             groupBox2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvDonnee).EndInit();
             groupBox3.ResumeLayout(false);
-            groupBox3.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -496,16 +397,6 @@
         private Button btnPrecedent;
         private Button btnPrecedents;
         private GroupBox groupBox3;
-        private Label label5;
-        private Label label4;
-        private Label label3;
-        private Label label2;
-        private Label label1;
-        private TextBox tbSalaire;
-        private TextBox tbDateFin;
-        private TextBox tbDateEmbauche;
-        private TextBox tbNom;
-        private TextBox tbPrenom;
         private Button btnAjouter;
         private Button btnEnregister;
         private Button btnSupprimer;
