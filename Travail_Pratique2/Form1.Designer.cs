@@ -297,9 +297,14 @@
             // 
             // dgvDonnee
             // 
+            dgvDonnee.AllowUserToAddRows = false;
+            dgvDonnee.AllowUserToDeleteRows = false;
             dgvDonnee.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvDonnee.Location = new Point(6, 22);
+            dgvDonnee.MultiSelect = false;
             dgvDonnee.Name = "dgvDonnee";
+            dgvDonnee.ReadOnly = true;
+            dgvDonnee.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvDonnee.Size = new Size(856, 370);
             dgvDonnee.TabIndex = 0;
             // 
@@ -354,6 +359,7 @@
             btnModifier.TabIndex = 11;
             btnModifier.Text = "Modifier";
             btnModifier.UseVisualStyleBackColor = true;
+            btnModifier.Click += btnModifier_Click;
             // 
             // btnAjouter
             // 

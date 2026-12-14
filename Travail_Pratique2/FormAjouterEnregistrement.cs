@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
+using Microsoft.EntityFrameworkCore;
 
 namespace Travail_Pratique2
 {
@@ -9,6 +10,10 @@ namespace Travail_Pratique2
     {
         // Contient le nom de la table sélectionnée.
         private string tableActive;
+
+        private bool modeModification = false;
+
+        private object? enregistrementSelectionne;
 
         public Departements? NouveauDepartement { get; private set; }
        
@@ -31,7 +36,23 @@ namespace Travail_Pratique2
             StartPosition = FormStartPosition.CenterParent;
 
             AfficherPanel();
+
+            Load += FormAjouterEnregistrement_Load;
         }
+
+        public FormAjouterEnregistrement(
+        string nomTable, object enregistrement)
+        : this(nomTable)
+        {
+            modeModification = true;
+
+            enregistrementSelectionne = enregistrement;
+
+            Text = "Modifier un enregistrement - " + tableActive;
+
+            btnAjouter.Text = "Modifier";
+        }
+
 
 
         private void AfficherPanel()
@@ -164,15 +185,17 @@ namespace Travail_Pratique2
                 prenom = txtPrenom.Text.Trim(),
                 nom = txtNom.Text.Trim(),
 
-                date_embauche = dtpDateEmbauche.Value.Date,
+                date_embauche = DateTime.SpecifyKind(
+                dtpDateEmbauche.Value.Date, DateTimeKind.Utc),
 
                 date_fin = dtpDateFinEmploye.Checked
-                    ? dtpDateFinEmploye.Value.Date
-                    : null,
+                ? DateTime.SpecifyKind(
+                dtpDateFinEmploye.Value.Date, DateTimeKind.Utc)
+                : null,
 
-                id_departement = cmbDepartement.SelectedIndex != -1
-                    ? (int)cmbDepartement.SelectedValue
-                    : null,
+                id_departement = cmbDepartement.SelectedValue is int id
+                ? id
+                : null,
 
                 salaire = salaire
             };
@@ -200,11 +223,13 @@ namespace Travail_Pratique2
             {
                 nom_projet = txtNomProjet.Text.Trim(),
 
-                date_debut = dtpDateDebutProjet.Value.Date,
+                date_debut = DateTime.SpecifyKind(
+             dtpDateDebutProjet.Value.Date, DateTimeKind.Utc),
 
-                date_fin = dtpDateFinProjet.Checked
-                    ? dtpDateFinProjet.Value.Date
-                    : null
+             date_fin = dtpDateFinProjet.Checked
+             ? DateTime.SpecifyKind(
+             dtpDateFinProjet.Value.Date, DateTimeKind.Utc)
+             : null
             };
 
             DialogResult = DialogResult.OK;
@@ -261,5 +286,193 @@ namespace Travail_Pratique2
             Close();
         }
 
+
+
+        private async Task ChargerDepartementsAsync()
+        {
+            using (var context = new PostgreSQLDbContext())
+            {
+                cmbDepartement.DisplayMember = "nom_departement";
+                cmbDepartement.ValueMember = "id_departement";
+
+                cmbDepartement.DataSource = await context.Departements
+                    .OrderBy(d => d.nom_departement)
+                    .ToListAsync();
+
+                cmbDepartement.SelectedIndex = -1;
+            }
+        }
+
+        private async Task ChargerEmployesAsync()
+        {
+            using (var context = new PostgreSQLDbContext())
+            {
+                cmbEmploye.DisplayMember = "nom_complet";
+                cmbEmploye.ValueMember = "id_employe";
+
+                cmbEmploye.DataSource = await context.Employes
+                    .OrderBy(e => e.nom)
+                    .Select(e => new
+                    {
+                        e.id_employe,
+                        nom_complet = e.prenom + " " + e.nom
+                    })
+                    .ToListAsync();
+
+                cmbEmploye.SelectedIndex = -1;
+            }
+        }
+
+
+        private async Task ChargerProjetsAsync()
+        {
+            using (var context = new PostgreSQLDbContext())
+            {
+                cmbProjet.DisplayMember = "nom_projet";
+                cmbProjet.ValueMember = "id_projet";
+
+                cmbProjet.DataSource = await context.Projets
+                    .OrderBy(p => p.nom_projet)
+                    .ToListAsync();
+
+                cmbProjet.SelectedIndex = -1;
+            }
+        }
+
+        private async Task ChargerRolesAsync()
+        {
+            using (var context = new PostgreSQLDbContext())
+            {
+                cmbRole.DisplayMember = "nom_role";
+                cmbRole.ValueMember = "id_role";
+
+                cmbRole.DataSource = await context.Roles
+                    .OrderBy(r => r.nom_role)
+                    .ToListAsync();
+
+                cmbRole.SelectedIndex = -1;
+            }
+        }
+
+        private void RemplirChampsModification()
+        {
+            switch (tableActive)
+            {
+                case "Departements":
+
+                    if (enregistrementSelectionne is Departements departement)
+                    {
+                        txtNomDepartement.Text = departement.nom_departement;
+                    }
+
+                    break;
+
+                case "Employes":
+
+                    if (enregistrementSelectionne is Employes employe)
+                    {
+                        txtPrenom.Text = employe.prenom;
+                        txtNom.Text = employe.nom;
+
+                        dtpDateEmbauche.Value = employe.date_embauche;
+
+                        dtpDateFinEmploye.Value =
+                            employe.date_fin ?? DateTime.Today;
+
+                        dtpDateFinEmploye.Checked =
+                            employe.date_fin.HasValue;
+
+                        txtSalaire.Text = employe.salaire?.ToString() ?? "";
+
+                        if (employe.id_departement.HasValue)
+                        {
+                            cmbDepartement.SelectedValue =
+                                employe.id_departement.Value;
+                        }
+                        else
+                        {
+                            cmbDepartement.SelectedIndex = -1;
+                        }
+                    }
+
+                    break;
+
+                case "Projets":
+
+                    if (enregistrementSelectionne is Projets projet)
+                    {
+                        txtNomProjet.Text = projet.nom_projet;
+
+                        dtpDateDebutProjet.Value = projet.date_debut;
+
+                        dtpDateFinProjet.Value =
+                            projet.date_fin ?? DateTime.Today;
+
+                        dtpDateFinProjet.Checked =
+                            projet.date_fin.HasValue;
+                    }
+
+                    break;
+
+                case "Roles":
+
+                    if (enregistrementSelectionne is Roles role)
+                    {
+                        txtNomRole.Text = role.nom_role;
+                    }
+
+                    break;
+
+                case "Employes_Projets":
+
+                    if (enregistrementSelectionne is Employes_Projets ep)
+                    {
+                        cmbEmploye.SelectedValue = ep.id_employe;
+                        cmbProjet.SelectedValue = ep.id_projet;
+                        cmbRole.SelectedValue = ep.id_role;
+
+                        // Protéger la clé primaire composée.
+                        cmbEmploye.Enabled = false;
+                        cmbProjet.Enabled = false;
+
+                        cmbRole.Enabled = true;
+                    }
+
+                    break;
+            }
+        }
+        private async void FormAjouterEnregistrement_Load(object? sender, EventArgs e)
+        {
+            btnAjouter.Enabled = false;
+
+            try
+            {
+                switch (tableActive)
+                {
+                    case "Employes":
+                        await ChargerDepartementsAsync();
+                        break;
+
+                    case "Employes_Projets":
+                        await ChargerEmployesAsync();
+                        await ChargerProjetsAsync();
+                        await ChargerRolesAsync();
+                        break;
+                }
+
+                // Remplir les champs uniquement en mode modification.
+                if (modeModification)
+                {
+                    RemplirChampsModification();
+                }
+
+                btnAjouter.Enabled = true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Erreur de chargement : " + ex.Message);
+            }
+        }
     }
 }
