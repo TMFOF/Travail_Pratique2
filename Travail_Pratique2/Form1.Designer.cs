@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             groupBox1 = new GroupBox();
-            btnChangerEcran = new Button();
+            progressBar1 = new ProgressBar();
             groupBox5 = new GroupBox();
             btnEmployesRoles = new Button();
             btnrelationEmployesProjets = new Button();
@@ -50,23 +50,24 @@
             btnPrecedent = new Button();
             btnPrecedents = new Button();
             dgvDonnee = new DataGridView();
-            groupBox3 = new GroupBox();
+            btnAnnulerModifications = new GroupBox();
             btnTestConnexion = new Button();
             btnEnregister = new Button();
             btnSupprimer = new Button();
             btnModifier = new Button();
             btnAjouter = new Button();
+            button1 = new Button();
             groupBox1.SuspendLayout();
             groupBox5.SuspendLayout();
             groupBox4.SuspendLayout();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvDonnee).BeginInit();
-            groupBox3.SuspendLayout();
+            btnAnnulerModifications.SuspendLayout();
             SuspendLayout();
             // 
             // groupBox1
             // 
-            groupBox1.Controls.Add(btnChangerEcran);
+            groupBox1.Controls.Add(progressBar1);
             groupBox1.Controls.Add(groupBox5);
             groupBox1.Controls.Add(groupBox4);
             groupBox1.Location = new Point(12, 12);
@@ -76,15 +77,15 @@
             groupBox1.TabStop = false;
             groupBox1.Text = "Menu";
             // 
-            // btnChangerEcran
+            // progressBar1
             // 
-            btnChangerEcran.BackColor = SystemColors.ScrollBar;
-            btnChangerEcran.Location = new Point(6, 385);
-            btnChangerEcran.Name = "btnChangerEcran";
-            btnChangerEcran.Size = new Size(204, 54);
-            btnChangerEcran.TabIndex = 14;
-            btnChangerEcran.Text = "Changer d'écran";
-            btnChangerEcran.UseVisualStyleBackColor = false;
+            progressBar1.Location = new Point(12, 385);
+            progressBar1.MarqueeAnimationSpeed = 30;
+            progressBar1.Name = "progressBar1";
+            progressBar1.Size = new Size(192, 44);
+            progressBar1.Style = ProgressBarStyle.Marquee;
+            progressBar1.TabIndex = 2;
+            progressBar1.Visible = false;
             // 
             // groupBox5
             // 
@@ -308,19 +309,20 @@
             dgvDonnee.Size = new Size(856, 370);
             dgvDonnee.TabIndex = 0;
             // 
-            // groupBox3
+            // btnAnnulerModifications
             // 
-            groupBox3.Controls.Add(btnTestConnexion);
-            groupBox3.Controls.Add(btnEnregister);
-            groupBox3.Controls.Add(btnSupprimer);
-            groupBox3.Controls.Add(btnModifier);
-            groupBox3.Controls.Add(btnAjouter);
-            groupBox3.Location = new Point(7, 460);
-            groupBox3.Name = "groupBox3";
-            groupBox3.Size = new Size(1109, 253);
-            groupBox3.TabIndex = 2;
-            groupBox3.TabStop = false;
-            groupBox3.Text = "Enregistrement";
+            btnAnnulerModifications.Controls.Add(button1);
+            btnAnnulerModifications.Controls.Add(btnTestConnexion);
+            btnAnnulerModifications.Controls.Add(btnEnregister);
+            btnAnnulerModifications.Controls.Add(btnSupprimer);
+            btnAnnulerModifications.Controls.Add(btnModifier);
+            btnAnnulerModifications.Controls.Add(btnAjouter);
+            btnAnnulerModifications.Location = new Point(7, 460);
+            btnAnnulerModifications.Name = "btnAnnulerModifications";
+            btnAnnulerModifications.Size = new Size(1109, 253);
+            btnAnnulerModifications.TabIndex = 2;
+            btnAnnulerModifications.TabStop = false;
+            btnAnnulerModifications.Text = "Enregistrement";
             // 
             // btnTestConnexion
             // 
@@ -344,7 +346,7 @@
             // 
             // btnSupprimer
             // 
-            btnSupprimer.Location = new Point(697, 218);
+            btnSupprimer.Location = new Point(596, 220);
             btnSupprimer.Name = "btnSupprimer";
             btnSupprimer.Size = new Size(83, 23);
             btnSupprimer.TabIndex = 12;
@@ -354,7 +356,7 @@
             // 
             // btnModifier
             // 
-            btnModifier.Location = new Point(600, 220);
+            btnModifier.Location = new Point(499, 219);
             btnModifier.Name = "btnModifier";
             btnModifier.Size = new Size(91, 23);
             btnModifier.TabIndex = 11;
@@ -364,7 +366,7 @@
             // 
             // btnAjouter
             // 
-            btnAjouter.Location = new Point(502, 218);
+            btnAjouter.Location = new Point(401, 218);
             btnAjouter.Name = "btnAjouter";
             btnAjouter.Size = new Size(92, 23);
             btnAjouter.TabIndex = 10;
@@ -372,12 +374,21 @@
             btnAjouter.UseVisualStyleBackColor = true;
             btnAjouter.Click += btnAjouter_Click;
             // 
+            // button1
+            // 
+            button1.Location = new Point(685, 220);
+            button1.Name = "button1";
+            button1.Size = new Size(174, 23);
+            button1.TabIndex = 15;
+            button1.Text = "Annuler les modifications";
+            button1.UseVisualStyleBackColor = true;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1148, 725);
-            Controls.Add(groupBox3);
+            Controls.Add(btnAnnulerModifications);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
             Name = "Form1";
@@ -388,7 +399,7 @@
             groupBox2.ResumeLayout(false);
             groupBox2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvDonnee).EndInit();
-            groupBox3.ResumeLayout(false);
+            btnAnnulerModifications.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -403,7 +414,7 @@
         private Button btnSuivant;
         private Button btnPrecedent;
         private Button btnPrecedents;
-        private GroupBox groupBox3;
+        private GroupBox btnAnnulerModifications;
         private Button btnAjouter;
         private Button btnEnregister;
         private Button btnSupprimer;
@@ -419,8 +430,9 @@
         private Button btnrelationEmployesProjets;
         private Button btnEmployesDepartements;
         private Button btnEmployes;
-        private Button btnChangerEcran;
         private Label lbStatut;
         private Label lbMessage;
+        private ProgressBar progressBar1;
+        private Button button1;
     }
 }
