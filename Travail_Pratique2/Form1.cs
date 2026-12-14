@@ -12,6 +12,7 @@ namespace Travail_Pratique2
 
         // Nombre d'enregistrements affichés
         private const int tailleBloc = 10000;
+        private bool operationEnCours = false;
 
         private string tableActive = "Employes";
 
@@ -69,6 +70,116 @@ namespace Travail_Pratique2
             InitializeComponent();
             afficherStatut = AfficherStatut;
 
+
+
+        }
+
+
+        private void DebutOperation(string message)
+        {
+            operationEnCours = true;
+
+            progressBar1.Visible = true;
+
+            Cursor = Cursors.WaitCursor;
+
+            afficherStatut(message);
+
+            // Désactiver les boutons du menu.
+            btnEmployes.Enabled = false;
+            btnDepartements.Enabled = false;
+            btnProjets.Enabled = false;
+            btnRoles.Enabled = false;
+            btnEmployesProjets.Enabled = false;
+
+            // Désactiver les boutons des relations.
+            btnEmployesDepartements.Enabled = false;
+            btnrelationEmployesProjets.Enabled = false;
+            btnEmployesRoles.Enabled = false;
+
+            // Désactiver les boutons de navigation.
+            btnPrecedent.Enabled = false;
+            btnSuivant.Enabled = false;
+            btnPrecedents.Enabled = false;
+            btnSuivants.Enabled = false;
+            btnBlocPrecedent.Enabled = false;
+            btnBlocSuivant.Enabled = false;
+
+            // Désactiver les boutons du CRUD.
+            btnAjouter.Enabled = false;
+            btnModifier.Enabled = false;
+            btnSupprimer.Enabled = false;
+            btnEnregister.Enabled = false;
+            btnAnnulerModifications.Enabled = false;
+
+            dgvDonnee.Enabled = false;
+        }
+
+        private void FinOperation()
+        {
+            operationEnCours = false;
+
+            progressBar1.Visible = false;
+
+            Cursor = Cursors.Default;
+
+            // Réactiver les boutons du menu.
+            btnEmployes.Enabled = true;
+            btnDepartements.Enabled = true;
+            btnProjets.Enabled = true;
+            btnRoles.Enabled = true;
+            btnEmployesProjets.Enabled = true;
+
+            // Réactiver les boutons des relations.
+            btnEmployesDepartements.Enabled = true;
+            btnrelationEmployesProjets.Enabled = true;
+            btnEmployesRoles.Enabled = true;
+
+            // Réactiver les boutons de navigation.
+            btnPrecedent.Enabled = true;
+            btnSuivant.Enabled = true;
+            btnPrecedents.Enabled = true;
+            btnSuivants.Enabled = true;
+            btnBlocPrecedent.Enabled = true;
+            btnBlocSuivant.Enabled = true;
+
+            dgvDonnee.Enabled = true;
+
+            ActualiserBoutonsCRUD();
+        }
+
+        private void ActualiserBoutonsCRUD()
+        {
+            bool tableModifiable =
+                tableActive == "Employes" ||
+                tableActive == "Departements" ||
+                tableActive == "Projets" ||
+                tableActive == "Roles" ||
+                tableActive == "Employes_Projets";
+
+            btnAjouter.Enabled = tableModifiable;
+            btnModifier.Enabled = tableModifiable;
+            btnSupprimer.Enabled = tableModifiable;
+            btnEnregister.Enabled = tableModifiable;
+            btnAnnulerModifications.Enabled = tableModifiable;
+        }
+
+        private void Form1_FormClosing(
+        object sender, FormClosingEventArgs e)
+        {
+            if (operationEnCours)
+            {
+                MessageBox.Show(
+                    "Veuillez attendre la fin de l'opération.");
+
+                e.Cancel = true;
+                return;
+            }
+
+            if (!ConfirmerChangementEcran())
+            {
+                e.Cancel = true;
+            }
         }
         private void AfficherStatut(string message)
         {
@@ -84,30 +195,49 @@ namespace Travail_Pratique2
                 switch (tableActive)
                 {
                     case "Employes":
-                        return await context.Employes.CountAsync();
+
+                        return await context.Employes.CountAsync()
+                            + employesAjoutes.Count
+                            - employesSupprimes.Count;
 
                     case "Departements":
-                        return await context.Departements.CountAsync();
+
+                        return await context.Departements.CountAsync()
+                            + departementsAjoutes.Count
+                            - departementsSupprimes.Count;
 
                     case "Projets":
-                        return await context.Projets.CountAsync();
+
+                        return await context.Projets.CountAsync()
+                            + projetsAjoutes.Count
+                            - projetsSupprimes.Count;
 
                     case "Roles":
-                        return await context.Roles.CountAsync();
+
+                        return await context.Roles.CountAsync()
+                            + rolesAjoutes.Count
+                            - rolesSupprimes.Count;
 
                     case "Employes_Projets":
-                        return await context.Employes_Projets.CountAsync();
+
+                        return await context.Employes_Projets.CountAsync()
+                            + employesProjetsAjoutes.Count
+                            - employesProjetsSupprimes.Count;
 
                     case "EmployesDepartements":
+
                         return await context.Employes.CountAsync();
 
                     case "EmployesProjets":
+
                         return await context.Employes_Projets.CountAsync();
 
                     case "EmployesRoles":
+
                         return await context.Employes_Projets.CountAsync();
 
                     default:
+
                         return 0;
                 }
             }
@@ -116,23 +246,42 @@ namespace Travail_Pratique2
 
         private bool ModificationsEnAttente()
         {
-            return departementsAjoutes.Count > 0 ||
-                   employesAjoutes.Count > 0 ||
-                   projetsAjoutes.Count > 0 ||
-                   rolesAjoutes.Count > 0 ||
-                   employesProjetsAjoutes.Count > 0 ||
+            switch (tableActive)
+            {
+                case "Departements":
 
-                   departementsModifies.Count > 0 ||
-                   employesModifies.Count > 0 ||
-                   projetsModifies.Count > 0 ||
-                   rolesModifies.Count > 0 ||
-                   employesProjetsModifies.Count > 0 ||
+                    return departementsAjoutes.Count > 0 ||
+                           departementsModifies.Count > 0 ||
+                           departementsSupprimes.Count > 0;
 
-                   departementsSupprimes.Count > 0 ||
-                   employesSupprimes.Count > 0 ||
-                   projetsSupprimes.Count > 0 ||
-                   rolesSupprimes.Count > 0 ||
-                   employesProjetsSupprimes.Count > 0;
+                case "Employes":
+
+                    return employesAjoutes.Count > 0 ||
+                           employesModifies.Count > 0 ||
+                           employesSupprimes.Count > 0;
+
+                case "Projets":
+
+                    return projetsAjoutes.Count > 0 ||
+                           projetsModifies.Count > 0 ||
+                           projetsSupprimes.Count > 0;
+
+                case "Roles":
+
+                    return rolesAjoutes.Count > 0 ||
+                           rolesModifies.Count > 0 ||
+                           rolesSupprimes.Count > 0;
+
+                case "Employes_Projets":
+
+                    return employesProjetsAjoutes.Count > 0 ||
+                           employesProjetsModifies.Count > 0 ||
+                           employesProjetsSupprimes.Count > 0;
+
+                default:
+
+                    return false;
+            }
         }
 
 
@@ -141,17 +290,20 @@ namespace Travail_Pratique2
             if (ModificationsEnAttente())
             {
                 DialogResult resultat = MessageBox.Show(
-                    "Vous avez des modifications non enregistrées.\n" +
-                    "Voulez-vous changer d'écran sans enregistrer ?",
+                    "Vous avez des modifications non enregistrées.\n\n" +
+                    "Voulez-vous les abandonner et continuer ?",
                     "Attention",
                     MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Warning
+                    MessageBoxIcon.Warning,
+                    MessageBoxDefaultButton.Button2
                 );
 
                 if (resultat == DialogResult.No)
                 {
                     return false;
                 }
+
+                AnnulerModifications();
             }
 
             return true;
@@ -162,6 +314,14 @@ namespace Travail_Pratique2
 
         private async Task ChargerTableActiveAsync()
         {
+
+            bool operationLocale = !operationEnCours;
+
+            if (operationLocale)
+            {
+                DebutOperation("Chargement des données...");
+            }
+
             try
             {
                 afficherStatut("Chargement des données...");
@@ -170,11 +330,27 @@ namespace Travail_Pratique2
                 {
                     int total = await CompterEnregistrementsAsync();
 
+                    total = Math.Max(0, total);
+
+                    decalage = Math.Max(
+                        0,
+                        Math.Min(decalage, total - tailleBloc));
+
                     switch (tableActive)
                     {
                         case "Employes":
 
-                            var employes = await context.Employes
+                            var idsEmployesSupprimes = employesSupprimes
+                                .Select(e => e.id_employe)
+                                .ToList();
+
+                            var requeteEmployes = context.Employes
+                                .AsNoTracking()
+                                .Where(e => !idsEmployesSupprimes.Contains(e.id_employe));
+
+                            int nombreEmployes = await requeteEmployes.CountAsync();
+
+                            var employes = await requeteEmployes
                                 .OrderBy(e => e.id_employe)
                                 .Skip(decalage)
                                 .Take(tailleBloc)
@@ -182,12 +358,9 @@ namespace Travail_Pratique2
 
                             AppliquerModificationsEmployes(employes);
 
-                            employes.RemoveAll(e =>
-                            employesSupprimes.Any(s =>
-                            s.id_employe == e.id_employe));
-
-                            employes.AddRange(
-                                employesAjoutes.Take(tailleBloc - employes.Count));
+                            employes.AddRange(employesAjoutes
+                                .Skip(Math.Max(0, decalage - nombreEmployes))
+                                .Take(tailleBloc - employes.Count));
 
                             dgvDonnee.DataSource = employes;
 
@@ -195,8 +368,19 @@ namespace Travail_Pratique2
 
                         case "Departements":
 
-                            var departements = await context.Departements
+                            var idsDepartementsSupprimes = departementsSupprimes
+                                .Select(d => d.id_departement)
+                                .ToList();
+
+                            var requeteDepartements = context.Departements
                                 .AsNoTracking()
+                                .Where(d => !idsDepartementsSupprimes
+                                    .Contains(d.id_departement));
+
+                            int nombreDepartements =
+                                await requeteDepartements.CountAsync();
+
+                            var departements = await requeteDepartements
                                 .OrderBy(d => d.id_departement)
                                 .Skip(decalage)
                                 .Take(tailleBloc)
@@ -204,14 +388,9 @@ namespace Travail_Pratique2
 
                             AppliquerModificationsDepartements(departements);
 
-                            // Retirer les départements supprimés temporairement.
-                            departements.RemoveAll(d =>
-                                departementsSupprimes.Any(s =>
-                                    s.id_departement == d.id_departement));
-
-                            departements.AddRange(
-                                departementsAjoutes.Take(
-                                    tailleBloc - departements.Count));
+                            departements.AddRange(departementsAjoutes
+                                .Skip(Math.Max(0, decalage - nombreDepartements))
+                                .Take(tailleBloc - departements.Count));
 
                             dgvDonnee.DataSource = departements;
 
@@ -219,7 +398,17 @@ namespace Travail_Pratique2
 
                         case "Projets":
 
-                            var projets = await context.Projets
+                            var idsProjetsSupprimes = projetsSupprimes
+                                .Select(p => p.id_projet)
+                                .ToList();
+
+                            var requeteProjets = context.Projets
+                                .AsNoTracking()
+                                .Where(p => !idsProjetsSupprimes.Contains(p.id_projet));
+
+                            int nombreProjets = await requeteProjets.CountAsync();
+
+                            var projets = await requeteProjets
                                 .OrderBy(p => p.id_projet)
                                 .Skip(decalage)
                                 .Take(tailleBloc)
@@ -227,12 +416,9 @@ namespace Travail_Pratique2
 
                             AppliquerModificationsProjets(projets);
 
-                            projets.RemoveAll(p =>
-                            projetsSupprimes.Any(s =>
-                            s.id_projet == p.id_projet));
-
-                            projets.AddRange(
-                                projetsAjoutes.Take(tailleBloc - projets.Count));
+                            projets.AddRange(projetsAjoutes
+                                .Skip(Math.Max(0, decalage - nombreProjets))
+                                .Take(tailleBloc - projets.Count));
 
                             dgvDonnee.DataSource = projets;
 
@@ -240,7 +426,17 @@ namespace Travail_Pratique2
 
                         case "Roles":
 
-                            var roles = await context.Roles
+                            var idsRolesSupprimes = rolesSupprimes
+                                .Select(r => r.id_role)
+                                .ToList();
+
+                            var requeteRoles = context.Roles
+                                .AsNoTracking()
+                                .Where(r => !idsRolesSupprimes.Contains(r.id_role));
+
+                            int nombreRoles = await requeteRoles.CountAsync();
+
+                            var roles = await requeteRoles
                                 .OrderBy(r => r.id_role)
                                 .Skip(decalage)
                                 .Take(tailleBloc)
@@ -248,12 +444,9 @@ namespace Travail_Pratique2
 
                             AppliquerModificationsRoles(roles);
 
-                            roles.RemoveAll(r =>
-                            rolesSupprimes.Any(s =>
-                            s.id_role == r.id_role));
-
-                            roles.AddRange(
-                                rolesAjoutes.Take(tailleBloc - roles.Count));
+                            roles.AddRange(rolesAjoutes
+                                .Skip(Math.Max(0, decalage - nombreRoles))
+                                .Take(tailleBloc - roles.Count));
 
                             dgvDonnee.DataSource = roles;
 
@@ -261,7 +454,23 @@ namespace Travail_Pratique2
 
                         case "Employes_Projets":
 
-                            var employesProjets = await context.Employes_Projets
+                            var requeteEmployesProjets = context.Employes_Projets
+                                .AsNoTracking();
+
+                            foreach (var suppression in employesProjetsSupprimes)
+                            {
+                                int idEmploye = suppression.id_employe;
+                                int idProjet = suppression.id_projet;
+
+                                requeteEmployesProjets = requeteEmployesProjets
+                                    .Where(ep => !(ep.id_employe == idEmploye &&
+                                                   ep.id_projet == idProjet));
+                            }
+
+                            int nombreEmployesProjets =
+                                await requeteEmployesProjets.CountAsync();
+
+                            var employesProjets = await requeteEmployesProjets
                                 .OrderBy(ep => ep.id_employe)
                                 .ThenBy(ep => ep.id_projet)
                                 .Skip(decalage)
@@ -270,14 +479,9 @@ namespace Travail_Pratique2
 
                             AppliquerModificationsEmployesProjets(employesProjets);
 
-                            employesProjets.RemoveAll(ep =>
-                            employesProjetsSupprimes.Any(s =>
-                            s.id_employe == ep.id_employe &&
-                            s.id_projet == ep.id_projet));
-
-                            employesProjets.AddRange(
-                                employesProjetsAjoutes.Take(
-                                    tailleBloc - employesProjets.Count));
+                            employesProjets.AddRange(employesProjetsAjoutes
+                                .Skip(Math.Max(0, decalage - nombreEmployesProjets))
+                                .Take(tailleBloc - employesProjets.Count));
 
                             dgvDonnee.DataSource = employesProjets;
 
@@ -343,39 +547,70 @@ namespace Travail_Pratique2
                             return;
                     }
 
+                    int debut = total == 0 ? 0 : decalage + 1;
+
+                    int fin = Math.Min(decalage + tailleBloc, total);
+
                     afficherStatut(
                         $"Table : {tableActive} | " +
-                        $"Position : {decalage} | " +
-                        $"Total : {total}"
-                    );
+                        $"Enregistrements : {debut} à {fin} | " +
+                        $"Total : {total}");
                 }
             }
             catch (Exception ex)
             {
                 afficherStatut("Erreur : " + ex.Message);
+
+                MessageBox.Show("Erreur de chargement : " + ex.Message);
+            }
+            finally
+            {
+                if (operationLocale)
+                {
+                    FinOperation();
+                }
             }
         }
 
 
 
-        private void button12_Click(object sender, EventArgs e)
+        private async void button12_Click(object sender, EventArgs e)
         {
+            if (operationEnCours)
+            {
+                return;
+            }
+
+            DebutOperation("Connexion à PostgreSQL...");
+
             try
             {
                 using (var context = new PostgreSQLDbContext())
                 {
-                    context.Database.OpenConnection();
-                    context.Database.CloseConnection();
-                }
+                    bool connexion = await context.Database.CanConnectAsync();
 
-                MessageBox.Show("Connexion Réussi");
+                    if (connexion)
+                    {
+                        afficherStatut("Connexion réussie.");
+
+                        MessageBox.Show("Connexion réussie !");
+                    }
+                    else
+                    {
+                        afficherStatut("Connexion échouée.");
+
+                        MessageBox.Show("Connexion impossible.");
+                    }
+                }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Erreur de connexion" + ex.Message);
+                MessageBox.Show("Erreur : " + ex.Message);
             }
-
-            btnTestConnexion.Enabled = false;
+            finally
+            {
+                FinOperation();
+            }
         }
 
         private async void btnEmployes_Click(object sender, EventArgs e)
@@ -469,12 +704,33 @@ namespace Travail_Pratique2
 
         private async void btnSuivant_Click(object sender, EventArgs e)
         {
-            int total = await CompterEnregistrementsAsync();
-
-            if (decalage < total - 1)
+            if (operationEnCours)
             {
-                decalage++;
+                return;
+            }
+
+            DebutOperation("Chargement...");
+
+            try
+            {
+                int total = await CompterEnregistrementsAsync();
+
+                int dernierDecalage = Math.Max(0, total - tailleBloc);
+
+                if (decalage < dernierDecalage)
+                {
+                    decalage++;
+                }
+
                 await ChargerTableActiveAsync();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            finally
+            {
+                FinOperation();
             }
         }
 
@@ -487,16 +743,30 @@ namespace Travail_Pratique2
 
         private async void btnSuivants_Click(object sender, EventArgs e)
         {
-            int total = await CompterEnregistrementsAsync();
-
-            if (decalage + tailleBloc < total)
+            if (operationEnCours)
             {
+                return;
+            }
+
+            DebutOperation("Chargement...");
+
+            try
+            {
+                int total = await CompterEnregistrementsAsync();
+
                 decalage = Math.Min(
                     decalage + tailleBloc,
-                    Math.Max(0, total - tailleBloc)
-                );
+                    Math.Max(0, total - tailleBloc));
 
                 await ChargerTableActiveAsync();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            finally
+            {
+                FinOperation();
             }
         }
 
@@ -509,11 +779,29 @@ namespace Travail_Pratique2
 
         private async void btnBlocSuivant_Click(object sender, EventArgs e)
         {
-            int total = await CompterEnregistrementsAsync();
+            if (operationEnCours)
+            {
+                return;
+            }
 
-            decalage = Math.Max(0, total - tailleBloc);
+            DebutOperation("Chargement du dernier bloc...");
 
-            await ChargerTableActiveAsync();
+            try
+            {
+                int total = await CompterEnregistrementsAsync();
+
+                decalage = Math.Max(0, total - tailleBloc);
+
+                await ChargerTableActiveAsync();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            finally
+            {
+                FinOperation();
+            }
         }
 
         private async void btnAjouter_Click(object sender, EventArgs e)
@@ -577,9 +865,9 @@ namespace Travail_Pratique2
 
         private async Task EnregistrerDepartementsAsync()
         {
-            // Vérifier s'il existe des ajouts en attente.
             if (departementsAjoutes.Count == 0 &&
-            departementsModifies.Count == 0)
+                departementsModifies.Count == 0 &&
+                departementsSupprimes.Count == 0)
             {
                 MessageBox.Show("Aucune modification à enregistrer.");
                 return;
@@ -589,66 +877,27 @@ namespace Travail_Pratique2
             {
                 using (var context = new PostgreSQLDbContext())
                 {
-                    // Vérifier les doublons dans la base de données.
-                    foreach (var departement in departementsAjoutes)
-                    {
-                        bool existe = await context.Departements.AnyAsync(
-                            d => d.nom_departement == departement.nom_departement
-                        );
+                    // Validation des ajouts et modifications.
+                    await ValiderDepartementsAsync(context);
 
-                        if (existe)
-                        {
-                            MessageBox.Show(
-                                "Le département " +
-                                departement.nom_departement +
-                                " existe déjà."
-                            );
-
-                            return;
-                        }
-
-                        // Vérifier les doublons dans la liste temporaire.
-                        int nombre = departementsAjoutes.Count(
-                            d => d.nom_departement == departement.nom_departement
-                        );
-
-                        if (nombre > 1)
-                        {
-                            MessageBox.Show(
-                                "Le département " +
-                                departement.nom_departement +
-                                " a été ajouté plusieurs fois."
-                            );
-
-                            return;
-                        }
-                    }
-
-                    // Demander une confirmation.
-                    DialogResult confirmation = MessageBox.Show(
-                        "Voulez-vous enregistrer les modifications ?",
-                        "Confirmation",
-                        MessageBoxButtons.YesNo,
-                        MessageBoxIcon.Question
-                    );
-
-                    if (confirmation != DialogResult.Yes)
+                    if (!ConfirmerEnregistrement())
                     {
                         return;
                     }
 
-                    // Préparer les ajouts.
                     context.Departements.AddRange(departementsAjoutes);
 
                     await SauvegarderModificationsDepartementsAsync(context);
+
+                    await SauvegarderSuppressionsDepartementsAsync(context);
 
                     await context.SaveChangesAsync();
 
                     departementsAjoutes.Clear();
                     departementsModifies.Clear();
+                    departementsSupprimes.Clear();
                 }
 
-                // Actualiser le DataGridView.
                 await ChargerTableActiveAsync();
 
                 MessageBox.Show("Enregistrement réussi !");
@@ -657,8 +906,7 @@ namespace Travail_Pratique2
             {
                 MessageBox.Show(
                     "Erreur : " + ex.Message +
-                    "\n\nDétails : " + ex.InnerException?.Message
-                );
+                    "\n\nDétails : " + ex.InnerException?.Message);
             }
         }
 
@@ -677,7 +925,8 @@ namespace Travail_Pratique2
         private async Task EnregistrerEmployesAsync()
         {
             if (employesAjoutes.Count == 0 &&
-                employesModifies.Count == 0)
+                 employesModifies.Count == 0 &&
+                 employesSupprimes.Count == 0)
             {
                 MessageBox.Show("Aucune modification à enregistrer.");
                 return;
@@ -713,10 +962,13 @@ namespace Travail_Pratique2
 
                     await SauvegarderModificationsEmployesAsync(context);
 
+                    await SauvegarderSuppressionsEmployesAsync(context);
+
                     await context.SaveChangesAsync();
 
                     employesAjoutes.Clear();
                     employesModifies.Clear();
+                    employesSupprimes.Clear();
                 }
 
                 await ChargerTableActiveAsync();
@@ -735,7 +987,8 @@ namespace Travail_Pratique2
         private async Task EnregistrerProjetsAsync()
         {
             if (projetsAjoutes.Count == 0 &&
-                projetsModifies.Count == 0)
+                projetsModifies.Count == 0 &&
+                projetsSupprimes.Count == 0)
             {
                 MessageBox.Show("Aucune modification à enregistrer.");
                 return;
@@ -777,10 +1030,13 @@ namespace Travail_Pratique2
 
                     await SauvegarderModificationsProjetsAsync(context);
 
+                    await SauvegarderSuppressionsProjetsAsync(context);
+
                     await context.SaveChangesAsync();
 
                     projetsAjoutes.Clear();
                     projetsModifies.Clear();
+                    projetsSupprimes.Clear();
                 }
 
                 await ChargerTableActiveAsync();
@@ -800,7 +1056,8 @@ namespace Travail_Pratique2
         private async Task EnregistrerRolesAsync()
         {
             if (rolesAjoutes.Count == 0 &&
-                rolesModifies.Count == 0)
+             rolesModifies.Count == 0 &&
+             rolesSupprimes.Count == 0)
             {
                 MessageBox.Show("Aucune modification à enregistrer.");
                 return;
@@ -842,10 +1099,13 @@ namespace Travail_Pratique2
 
                     await SauvegarderModificationsRolesAsync(context);
 
+                    await SauvegarderSuppressionsRolesAsync(context);
+
                     await context.SaveChangesAsync();
 
                     rolesAjoutes.Clear();
                     rolesModifies.Clear();
+                    rolesSupprimes.Clear();
                 }
 
                 await ChargerTableActiveAsync();
@@ -864,7 +1124,8 @@ namespace Travail_Pratique2
         private async Task EnregistrerEmployesProjetsAsync()
         {
             if (employesProjetsAjoutes.Count == 0 &&
-            employesProjetsModifies.Count == 0)
+            employesProjetsModifies.Count == 0 &&
+            employesProjetsSupprimes.Count == 0)
             {
                 MessageBox.Show("Aucune modification à enregistrer.");
                 return;
@@ -924,10 +1185,13 @@ namespace Travail_Pratique2
 
                     await SauvegarderModificationsEmployesProjetsAsync(context);
 
+                    await SauvegarderSuppressionsEmployesProjetsAsync(context);
+
                     await context.SaveChangesAsync();
 
                     employesProjetsAjoutes.Clear();
                     employesProjetsModifies.Clear();
+                    employesProjetsSupprimes.Clear();
                 }
 
                 await ChargerTableActiveAsync();
@@ -945,31 +1209,56 @@ namespace Travail_Pratique2
 
         private async void btnEnregister_Click(object sender, EventArgs e)
         {
-            switch (tableActive)
+            if (operationEnCours)
             {
-                case "Departements":
-                    await EnregistrerDepartementsAsync();
-                    break;
+                return;
+            }
 
-                case "Employes":
-                    await EnregistrerEmployesAsync();
-                    break;
+            DebutOperation("Enregistrement des modifications...");
 
-                case "Projets":
-                    await EnregistrerProjetsAsync();
-                    break;
+            try
+            {
+                switch (tableActive)
+                {
+                    case "Departements":
 
-                case "Roles":
-                    await EnregistrerRolesAsync();
-                    break;
+                        await EnregistrerDepartementsAsync();
+                        break;
 
-                case "Employes_Projets":
-                    await EnregistrerEmployesProjetsAsync();
-                    break;
+                    case "Employes":
 
-                default:
-                    MessageBox.Show("Cette table ne peut pas être enregistrée directement.");
-                    break;
+                        await EnregistrerEmployesAsync();
+                        break;
+
+                    case "Projets":
+
+                        await EnregistrerProjetsAsync();
+                        break;
+
+                    case "Roles":
+
+                        await EnregistrerRolesAsync();
+                        break;
+
+                    case "Employes_Projets":
+
+                        await EnregistrerEmployesProjetsAsync();
+                        break;
+
+                    default:
+
+                        MessageBox.Show(
+                            "Cette table ne peut pas être enregistrée.");
+                        break;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Erreur : " + ex.Message);
+            }
+            finally
+            {
+                FinOperation();
             }
         }
 
@@ -1485,6 +1774,445 @@ namespace Travail_Pratique2
                 employesProjetsSupprimes.Add(ep);
             }
         }
+
+        private async Task SauvegarderSuppressionsDepartementsAsync(
+        PostgreSQLDbContext context)
+        {
+            foreach (var suppression in departementsSupprimes)
+            {
+                bool utilise = await context.Employes.AnyAsync(
+                    e => e.id_departement == suppression.id_departement);
+
+                if (utilise)
+                {
+                    throw new Exception(
+                        "Impossible de supprimer le département " +
+                        suppression.nom_departement +
+                        " : il est utilisé par des employés.");
+                }
+
+                var departement = await context.Departements.FindAsync(
+                    suppression.id_departement);
+
+                if (departement == null)
+                {
+                    throw new Exception("Le département n'existe plus.");
+                }
+
+                context.Departements.Remove(departement);
+            }
+        }
+
+        private async Task SauvegarderSuppressionsEmployesAsync(
+        PostgreSQLDbContext context)
+        {
+            foreach (var suppression in employesSupprimes)
+            {
+                bool utilise = await context.Employes_Projets.AnyAsync(
+                    ep => ep.id_employe == suppression.id_employe);
+
+                if (utilise)
+                {
+                    throw new Exception(
+                        "Impossible de supprimer l'employé " +
+                        suppression.prenom + " " + suppression.nom +
+                        " : il est associé à un projet.");
+                }
+
+                var employe = await context.Employes.FindAsync(
+                    suppression.id_employe);
+
+                if (employe == null)
+                {
+                    throw new Exception("L'employé n'existe plus.");
+                }
+
+                context.Employes.Remove(employe);
+            }
+        }
+
+        private async Task SauvegarderSuppressionsProjetsAsync(
+        PostgreSQLDbContext context)
+        {
+            foreach (var suppression in projetsSupprimes)
+            {
+                bool utilise = await context.Employes_Projets.AnyAsync(
+                    ep => ep.id_projet == suppression.id_projet);
+
+                if (utilise)
+                {
+                    throw new Exception(
+                        "Impossible de supprimer le projet " +
+                        suppression.nom_projet +
+                        " : des employés sont associés à ce projet.");
+                }
+
+                var projet = await context.Projets.FindAsync(
+                    suppression.id_projet);
+
+                if (projet == null)
+                {
+                    throw new Exception("Le projet n'existe plus.");
+                }
+
+                context.Projets.Remove(projet);
+            }
+        }
+
+        private async Task SauvegarderSuppressionsRolesAsync(
+        PostgreSQLDbContext context)
+        {
+            foreach (var suppression in rolesSupprimes)
+            {
+                bool utilise = await context.Employes_Projets.AnyAsync(
+                    ep => ep.id_role == suppression.id_role);
+
+                if (utilise)
+                {
+                    throw new Exception(
+                        "Impossible de supprimer le rôle " +
+                        suppression.nom_role +
+                        " : il est utilisé dans une association.");
+                }
+
+                var role = await context.Roles.FindAsync(
+                    suppression.id_role);
+
+                if (role == null)
+                {
+                    throw new Exception("Le rôle n'existe plus.");
+                }
+
+                context.Roles.Remove(role);
+            }
+        }
+
+        private async Task SauvegarderSuppressionsEmployesProjetsAsync(
+        PostgreSQLDbContext context)
+        {
+            foreach (var suppression in employesProjetsSupprimes)
+            {
+                var ep = await context.Employes_Projets.FindAsync(
+                    suppression.id_employe,
+                    suppression.id_projet);
+
+                if (ep == null)
+                {
+                    throw new Exception("L'association n'existe plus.");
+                }
+
+                context.Employes_Projets.Remove(ep);
+            }
+        }
+
+        private async Task ValiderDepartementsAsync(
+    PostgreSQLDbContext context)
+        {
+            var changements = departementsAjoutes
+                .Concat(departementsModifies)
+                .ToList();
+
+            foreach (var departement in changements)
+            {
+                if (string.IsNullOrWhiteSpace(departement.nom_departement))
+                {
+                    throw new Exception(
+                        "Le nom du département est obligatoire.");
+                }
+
+                if (departement.nom_departement.Length > 255)
+                {
+                    throw new Exception(
+                        "Le nom du département est trop long.");
+                }
+
+                bool existe = await context.Departements.AnyAsync(d =>
+                    d.nom_departement == departement.nom_departement &&
+                    d.id_departement != departement.id_departement);
+
+                if (existe)
+                {
+                    throw new Exception(
+                        "Ce département existe déjà : " +
+                        departement.nom_departement);
+                }
+
+                if (changements.Count(d =>
+                    d.nom_departement == departement.nom_departement) > 1)
+                {
+                    throw new Exception(
+                        "Deux départements ont le même nom.");
+                }
+            }
+        }
+
+        private async Task ValiderEmployesAsync(
+    PostgreSQLDbContext context)
+        {
+            var changements = employesAjoutes
+                .Concat(employesModifies)
+                .ToList();
+
+            foreach (var employe in changements)
+            {
+                if (string.IsNullOrWhiteSpace(employe.prenom) ||
+                    string.IsNullOrWhiteSpace(employe.nom))
+                {
+                    throw new Exception(
+                        "Le prénom et le nom sont obligatoires.");
+                }
+
+                if (employe.prenom.Length > 255 ||
+                    employe.nom.Length > 255)
+                {
+                    throw new Exception(
+                        "Le prénom ou le nom est trop long.");
+                }
+
+                bool existe = await context.Employes.AnyAsync(e =>
+                    e.prenom == employe.prenom &&
+                    e.nom == employe.nom &&
+                    e.id_employe != employe.id_employe);
+
+                if (existe)
+                {
+                    throw new Exception(
+                        "Cet employé existe déjà : " +
+                        employe.prenom + " " + employe.nom);
+                }
+
+                if (changements.Count(e =>
+                    e.prenom == employe.prenom &&
+                    e.nom == employe.nom) > 1)
+                {
+                    throw new Exception(
+                        "Deux employés ont le même nom complet.");
+                }
+
+                if (employe.date_fin.HasValue &&
+                    employe.date_fin.Value < employe.date_embauche)
+                {
+                    throw new Exception(
+                        "La date de fin est incorrecte.");
+                }
+
+                if (employe.salaire.HasValue)
+                {
+                    decimal salaire = employe.salaire.Value;
+
+                    if (salaire < 0 ||
+                        salaire > 9999999999.99m ||
+                        decimal.Round(salaire, 2) != salaire)
+                    {
+                        throw new Exception("Le salaire est invalide.");
+                    }
+                }
+
+                if (employe.id_departement.HasValue)
+                {
+                    bool departementExiste =
+                        await context.Departements.AnyAsync(d =>
+                            d.id_departement == employe.id_departement);
+
+                    if (!departementExiste)
+                    {
+                        throw new Exception(
+                            "Le département sélectionné n'existe pas.");
+                    }
+                }
+            }
+        }
+
+        private async Task ValiderProjetsAsync(
+    PostgreSQLDbContext context)
+        {
+            var changements = projetsAjoutes
+                .Concat(projetsModifies)
+                .ToList();
+
+            foreach (var projet in changements)
+            {
+                if (string.IsNullOrWhiteSpace(projet.nom_projet))
+                {
+                    throw new Exception(
+                        "Le nom du projet est obligatoire.");
+                }
+
+                if (projet.nom_projet.Length > 255)
+                {
+                    throw new Exception(
+                        "Le nom du projet est trop long.");
+                }
+
+                bool existe = await context.Projets.AnyAsync(p =>
+                    p.nom_projet == projet.nom_projet &&
+                    p.id_projet != projet.id_projet);
+
+                if (existe)
+                {
+                    throw new Exception(
+                        "Ce projet existe déjà : " + projet.nom_projet);
+                }
+
+                if (changements.Count(p =>
+                    p.nom_projet == projet.nom_projet) > 1)
+                {
+                    throw new Exception(
+                        "Deux projets ont le même nom.");
+                }
+
+                if (projet.date_fin.HasValue &&
+                    projet.date_fin.Value < projet.date_debut)
+                {
+                    throw new Exception(
+                        "La date de fin ne peut pas précéder " +
+                        "la date de début.");
+                }
+            }
+        }
+
+        private async Task ValiderRolesAsync(
+    PostgreSQLDbContext context)
+        {
+            var changements = rolesAjoutes
+                .Concat(rolesModifies)
+                .ToList();
+
+            foreach (var role in changements)
+            {
+                if (string.IsNullOrWhiteSpace(role.nom_role))
+                {
+                    throw new Exception(
+                        "Le nom du rôle est obligatoire.");
+                }
+
+                if (role.nom_role.Length > 255)
+                {
+                    throw new Exception(
+                        "Le nom du rôle est trop long.");
+                }
+
+                bool existe = await context.Roles.AnyAsync(r =>
+                    r.nom_role == role.nom_role &&
+                    r.id_role != role.id_role);
+
+                if (existe)
+                {
+                    throw new Exception(
+                        "Ce rôle existe déjà : " + role.nom_role);
+                }
+
+                if (changements.Count(r =>
+                    r.nom_role == role.nom_role) > 1)
+                {
+                    throw new Exception(
+                        "Deux rôles ont le même nom.");
+                }
+            }
+        }
+
+        private async Task ValiderEmployesProjetsAsync(
+    PostgreSQLDbContext context)
+        {
+            var changements = employesProjetsAjoutes
+                .Concat(employesProjetsModifies)
+                .ToList();
+
+            foreach (var ep in changements)
+            {
+                bool employeExiste = await context.Employes.AnyAsync(e =>
+                    e.id_employe == ep.id_employe);
+
+                bool projetExiste = await context.Projets.AnyAsync(p =>
+                    p.id_projet == ep.id_projet);
+
+                bool roleExiste = await context.Roles.AnyAsync(r =>
+                    r.id_role == ep.id_role);
+
+                if (!employeExiste)
+                {
+                    throw new Exception("L'employé n'existe pas.");
+                }
+
+                if (!projetExiste)
+                {
+                    throw new Exception("Le projet n'existe pas.");
+                }
+
+                if (!roleExiste)
+                {
+                    throw new Exception("Le rôle n'existe pas.");
+                }
+
+                if (employesProjetsAjoutes.Contains(ep))
+                {
+                    bool existe = await context.Employes_Projets.AnyAsync(e =>
+                        e.id_employe == ep.id_employe &&
+                        e.id_projet == ep.id_projet);
+
+                    if (existe)
+                    {
+                        throw new Exception(
+                            "Cette association existe déjà.");
+                    }
+                }
+
+                if (changements.Count(e =>
+                    e.id_employe == ep.id_employe &&
+                    e.id_projet == ep.id_projet) > 1)
+                {
+                    throw new Exception(
+                        "Cette association est présente plusieurs fois.");
+                }
+            }
+        }
+
+        private void AnnulerModifications()
+        {
+            switch (tableActive)
+            {
+                case "Departements":
+
+                    departementsAjoutes.Clear();
+                    departementsModifies.Clear();
+                    departementsSupprimes.Clear();
+
+                    break;
+
+                case "Employes":
+
+                    employesAjoutes.Clear();
+                    employesModifies.Clear();
+                    employesSupprimes.Clear();
+
+                    break;
+
+                case "Projets":
+
+                    projetsAjoutes.Clear();
+                    projetsModifies.Clear();
+                    projetsSupprimes.Clear();
+
+                    break;
+
+                case "Roles":
+
+                    rolesAjoutes.Clear();
+                    rolesModifies.Clear();
+                    rolesSupprimes.Clear();
+
+                    break;
+
+                case "Employes_Projets":
+
+                    employesProjetsAjoutes.Clear();
+                    employesProjetsModifies.Clear();
+                    employesProjetsSupprimes.Clear();
+
+                    break;
+            }
+        }
+
 
 
     }

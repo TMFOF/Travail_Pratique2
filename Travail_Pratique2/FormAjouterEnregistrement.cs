@@ -155,6 +155,7 @@ namespace Travail_Pratique2
             }
 
             decimal? salaire = null;
+          
 
             if (!string.IsNullOrWhiteSpace(txtSalaire.Text))
             {
@@ -167,6 +168,19 @@ namespace Travail_Pratique2
                 if (montant < 0)
                 {
                     MessageBox.Show("Le salaire ne peut pas être négatif.");
+                    return;
+                }
+
+                if (montant > 9999999999.99m)
+                {
+                    MessageBox.Show("Le salaire est trop élevé.");
+                    return;
+                }
+
+                if (decimal.Round(montant, 2) != montant)
+                {
+                    MessageBox.Show(
+                        "Le salaire doit avoir au maximum deux décimales.");
                     return;
                 }
 
