@@ -48,6 +48,21 @@ namespace Travail_Pratique2
             new List<Employes_Projets>();
 
 
+        private List<Departements> departementsSupprimes =
+        new List<Departements>();
+
+        private List<Employes> employesSupprimes =
+            new List<Employes>();
+
+        private List<Projets> projetsSupprimes =
+            new List<Projets>();
+
+        private List<Roles> rolesSupprimes =
+            new List<Roles>();
+
+        private List<Employes_Projets> employesProjetsSupprimes =
+            new List<Employes_Projets>();
+
 
         public Form1()
         {
@@ -111,7 +126,13 @@ namespace Travail_Pratique2
                    employesModifies.Count > 0 ||
                    projetsModifies.Count > 0 ||
                    rolesModifies.Count > 0 ||
-                   employesProjetsModifies.Count > 0;
+                   employesProjetsModifies.Count > 0 ||
+
+                   departementsSupprimes.Count > 0 ||
+                   employesSupprimes.Count > 0 ||
+                   projetsSupprimes.Count > 0 ||
+                   rolesSupprimes.Count > 0 ||
+                   employesProjetsSupprimes.Count > 0;
         }
 
 
@@ -161,6 +182,10 @@ namespace Travail_Pratique2
 
                             AppliquerModificationsEmployes(employes);
 
+                            employes.RemoveAll(e =>
+                            employesSupprimes.Any(s =>
+                            s.id_employe == e.id_employe));
+
                             employes.AddRange(
                                 employesAjoutes.Take(tailleBloc - employes.Count));
 
@@ -171,6 +196,7 @@ namespace Travail_Pratique2
                         case "Departements":
 
                             var departements = await context.Departements
+                                .AsNoTracking()
                                 .OrderBy(d => d.id_departement)
                                 .Skip(decalage)
                                 .Take(tailleBloc)
@@ -178,8 +204,14 @@ namespace Travail_Pratique2
 
                             AppliquerModificationsDepartements(departements);
 
+                            // Retirer les départements supprimés temporairement.
+                            departements.RemoveAll(d =>
+                                departementsSupprimes.Any(s =>
+                                    s.id_departement == d.id_departement));
+
                             departements.AddRange(
-                                departementsAjoutes.Take(tailleBloc - departements.Count));
+                                departementsAjoutes.Take(
+                                    tailleBloc - departements.Count));
 
                             dgvDonnee.DataSource = departements;
 
@@ -194,6 +226,10 @@ namespace Travail_Pratique2
                                 .ToListAsync();
 
                             AppliquerModificationsProjets(projets);
+
+                            projets.RemoveAll(p =>
+                            projetsSupprimes.Any(s =>
+                            s.id_projet == p.id_projet));
 
                             projets.AddRange(
                                 projetsAjoutes.Take(tailleBloc - projets.Count));
@@ -212,6 +248,10 @@ namespace Travail_Pratique2
 
                             AppliquerModificationsRoles(roles);
 
+                            roles.RemoveAll(r =>
+                            rolesSupprimes.Any(s =>
+                            s.id_role == r.id_role));
+
                             roles.AddRange(
                                 rolesAjoutes.Take(tailleBloc - roles.Count));
 
@@ -229,6 +269,11 @@ namespace Travail_Pratique2
                                 .ToListAsync();
 
                             AppliquerModificationsEmployesProjets(employesProjets);
+
+                            employesProjets.RemoveAll(ep =>
+                            employesProjetsSupprimes.Any(s =>
+                            s.id_employe == ep.id_employe &&
+                            s.id_projet == ep.id_projet));
 
                             employesProjets.AddRange(
                                 employesProjetsAjoutes.Take(
@@ -1288,6 +1333,156 @@ namespace Travail_Pratique2
                 }
 
                 ep.id_role = modification.id_role;
+            }
+        }
+
+        private async void btnSupprimer_Click(object sender, EventArgs e)
+        {
+            if (dgvDonnee.CurrentRow == null)
+            {
+                MessageBox.Show("Veuillez sélectionner un enregistrement.");
+                return;
+            }
+
+            if (tableActive == "EmployesDepartements" ||
+                tableActive == "EmployesProjets" ||
+                tableActive == "EmployesRoles")
+            {
+                MessageBox.Show("Veuillez sélectionner une table principale.");
+                return;
+            }
+
+            object? enregistrement = dgvDonnee.CurrentRow.DataBoundItem;
+
+            if (enregistrement == null)
+            {
+                return;
+            }
+
+            DialogResult confirmation = MessageBox.Show(
+                "Voulez-vous supprimer cet enregistrement ?",
+                "Confirmation",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning
+            );
+
+            if (confirmation != DialogResult.Yes)
+            {
+                return;
+            }
+
+            switch (tableActive)
+            {
+                case "Departements":
+                    SupprimerDepartement(enregistrement);
+                    break;
+
+                case "Employes":
+                    SupprimerEmploye(enregistrement);
+                    break;
+
+                case "Projets":
+                    SupprimerProjet(enregistrement);
+                    break;
+
+                case "Roles":
+                    SupprimerRole(enregistrement);
+                    break;
+
+                case "Employes_Projets":
+                    SupprimerEmployeProjet(enregistrement);
+                    break;
+            }
+
+            await ChargerTableActiveAsync();
+
+            afficherStatut("Suppression temporaire. " +
+                "Veuillez enregistrer les modifications.");
+        }
+
+        private void SupprimerDepartement(object enregistrement)
+        {
+            if (enregistrement is Departements departement)
+            {
+                if (departementsAjoutes.Contains(departement))
+                {
+                    departementsAjoutes.Remove(departement);
+                    return;
+                }
+
+                departementsModifies.RemoveAll(
+                    d => d.id_departement == departement.id_departement);
+
+                departementsSupprimes.Add(departement);
+            }
+        }
+
+        private void SupprimerEmploye(object enregistrement)
+        {
+            if (enregistrement is Employes employe)
+            {
+                if (employesAjoutes.Contains(employe))
+                {
+                    employesAjoutes.Remove(employe);
+                    return;
+                }
+
+                employesModifies.RemoveAll(
+                    e => e.id_employe == employe.id_employe);
+
+                employesSupprimes.Add(employe);
+            }
+        }
+
+        private void SupprimerProjet(object enregistrement)
+        {
+            if (enregistrement is Projets projet)
+            {
+                if (projetsAjoutes.Contains(projet))
+                {
+                    projetsAjoutes.Remove(projet);
+                    return;
+                }
+
+                projetsModifies.RemoveAll(
+                    p => p.id_projet == projet.id_projet);
+
+                projetsSupprimes.Add(projet);
+            }
+        }
+
+        private void SupprimerRole(object enregistrement)
+        {
+            if (enregistrement is Roles role)
+            {
+                if (rolesAjoutes.Contains(role))
+                {
+                    rolesAjoutes.Remove(role);
+                    return;
+                }
+
+                rolesModifies.RemoveAll(
+                    r => r.id_role == role.id_role);
+
+                rolesSupprimes.Add(role);
+            }
+        }
+
+        private void SupprimerEmployeProjet(object enregistrement)
+        {
+            if (enregistrement is Employes_Projets ep)
+            {
+                if (employesProjetsAjoutes.Contains(ep))
+                {
+                    employesProjetsAjoutes.Remove(ep);
+                    return;
+                }
+
+                employesProjetsModifies.RemoveAll(
+                    e => e.id_employe == ep.id_employe &&
+                         e.id_projet == ep.id_projet);
+
+                employesProjetsSupprimes.Add(ep);
             }
         }
 
